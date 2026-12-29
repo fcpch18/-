@@ -1,0 +1,1757 @@
+/* =========================================================
+   1. ЦВЕТОВЫЕ ТЕМЫ И ОРНАМЕНТЫ
+   ========================================================= */
+
+/* --- 1. СВЕТЛАЯ (БЕЖЕВАЯ) — диагональная винтажная клетка --- */
+:root, [data-theme="light"] {
+    --bg-page: #eee2d3;
+    --bg-header: #916440;
+    --bg-column: #fff8f2;
+    --bg-card: #e4ccb5;
+    --accent: #db6934;
+    --text-main: #5a2900;
+    --text-muted: #665046;
+    --text-header: #ffffff;
+    --border-color: #dcdde1;
+
+    --hover-card-bg: #dec0a4;
+    --hover-border: #db6934;
+    --hover-shadow: 0 6px 16px rgba(145, 100, 64, 0.18);
+
+    --bg-pattern: repeating-linear-gradient(45deg, transparent, transparent 14px, var(--accent) 14px, var(--accent) 15px),
+                  repeating-linear-gradient(-45deg, transparent, transparent 14px, var(--accent) 14px, var(--accent) 15px);
+    --pattern-size: auto;
+    --pattern-pos: 0 0;
+    --pattern-opacity: 0.05;
+}
+
+/* --- 2. ТЁМНАЯ — звёздная россыпь --- */
+[data-theme="dark"] {
+    --bg-page: #121212;
+    --bg-header: #2e2e53;
+    --bg-column: #1c1c1c;
+    --bg-card: #2a2a2a;
+    --accent: #384477;
+    --text-main: #e4e6eb;
+    --text-muted: #a0a0a0;
+    --text-header: #ffffff;
+    --border-color: #333333;
+
+    --hover-card-bg: #333842;
+    --hover-border: #252d79;
+    --hover-shadow: 0 0 15px rgba(74, 163, 223, 0.35);
+
+    --bg-pattern: radial-gradient(#6c7bd1 1.5px, transparent 1.5px),
+                  radial-gradient(#6c7bd1 1px, transparent 1px);
+    --pattern-size: 28px 28px;
+    --pattern-pos: 0 0, 14px 14px;
+    --pattern-opacity: 0.22;
+}
+
+/* --- 3. ОКЕАН — морские волны и чешуя --- */
+[data-theme="ocean"] {
+    --bg-page: #e0f7fa;
+    --bg-header: #006064;
+    --bg-column: #c6f0f7;
+    --bg-card: #e0fdff;
+    --accent: #00838f;
+    --text-main: #00363a;
+    --text-muted: #4f777a;
+    --text-header: #ffffff;
+    --border-color: #80deea;
+
+    --hover-card-bg: #d9f3f6;
+    --hover-border: #00acc1;
+    --hover-shadow: 0 6px 16px rgba(0, 131, 143, 0.2);
+
+    --bg-pattern: radial-gradient(circle at 100% 150%, transparent 18px, var(--accent) 19px, var(--accent) 20px, transparent 21px),
+                  radial-gradient(circle at 0% 150%, transparent 18px, var(--accent) 19px, var(--accent) 20px, transparent 21px);
+    --pattern-size: 40px 20px;
+    --pattern-pos: 0 0, 0 0;
+    --pattern-opacity: 0.08;
+}
+
+/* --- 4. ЛЕС — природный геометрический узор --- */
+[data-theme="forest"] {
+    --bg-page: #f4f8e9;
+    --bg-header: #2e7d32;
+    --bg-column: #f6f8da;
+    --bg-card: #d9f3b9;
+    --accent: #388e3c;
+    --text-main: #1b5e20;
+    --text-muted: #557a57;
+    --text-header: #ffffff;
+    --border-color: #a5d6a7;
+
+    --hover-card-bg: #e3f1d8;
+    --hover-border: #43a047;
+    --hover-shadow: 0 6px 16px rgba(46, 125, 50, 0.2);
+
+    --bg-pattern: radial-gradient(circle at 0% 50%, transparent 9px, var(--accent) 10px, transparent 11px),
+                  radial-gradient(circle at 100% 50%, transparent 9px, var(--accent) 10px, transparent 11px);
+    --pattern-size: 26px 26px;
+    --pattern-pos: 0 0, 13px 13px;
+    --pattern-opacity: 0.06;
+}
+
+/* --- 5. ГЛУБОКИЕ ВОДЫ (ТЁМНАЯ) — глубоководные волны --- */
+[data-theme="deep-ocean"] {
+    --bg-page: #071921;
+    --bg-header: #0b2936;
+    --bg-column: #0d222c;
+    --bg-card: #133240;
+    --accent: #26c6da;
+    --text-main: #e0f7fa;
+    --text-muted: #80bac4;
+    --text-header: #ffffff;
+    --border-color: #1c4659;
+
+    --hover-card-bg: #183e50;
+    --hover-border: #18789e;
+    --hover-shadow: 0 0 16px rgba(38, 198, 218, 0.35);
+
+    --bg-pattern: radial-gradient(circle at 100% 150%, transparent 18px, var(--accent) 19px, var(--accent) 20px, transparent 21px),
+                  radial-gradient(circle at 0% 150%, transparent 18px, var(--accent) 19px, var(--accent) 20px, transparent 21px);
+    --pattern-size: 40px 20px;
+    --pattern-pos: 0 0, 0 0;
+    --pattern-opacity: 0.06;
+}
+
+/* --- 6. ТЁМНЫЙ ЛЕС (ТЁМНАЯ) — лесная геометрия --- */
+[data-theme="dark-forest"] {
+    --bg-page: #0b160d;
+    --bg-header: #142918;
+    --bg-column: #112114;
+    --bg-card: #19301e;
+    --accent: #66bb6a;
+    --text-main: #e8f5e9;
+    --text-muted: #8cb390;
+    --text-header: #ffffff;
+    --border-color: #25462c;
+
+    --hover-card-bg: #203d26;
+    --hover-border: #156919;
+    --hover-shadow: 0 0 16px rgba(102, 187, 106, 0.35);
+
+    --bg-pattern: radial-gradient(circle at 0% 50%, transparent 9px, var(--accent) 10px, transparent 11px),
+                  radial-gradient(circle at 100% 50%, transparent 9px, var(--accent) 10px, transparent 11px);
+    --pattern-size: 26px 26px;
+    --pattern-pos: 0 0, 13px 13px;
+    --pattern-opacity: 0.06;
+}
+
+/* =========================================================
+   2. НАЛОЖЕНИЕ ОРНАМЕНТА НА БЛОКИ
+   ========================================================= */
+.column,
+.settings-box,
+.editor-container,
+.modal-content {
+    position: relative;
+}
+
+.column::before,
+.settings-box::before,
+.editor-container::before,
+.modal-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--bg-pattern);
+    background-size: var(--pattern-size, auto);
+    background-position: var(--pattern-pos, 0 0);
+    opacity: var(--pattern-opacity, 0.14);
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+}
+
+.column > *,
+.settings-box > *,
+.editor-container > *,
+.modal-content > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   3. КАРТОЧКИ ПРЕДПРОСМОТРА ТЕМ
+   ========================================================= */
+.themes-settings-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.theme-group-title {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.themes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.theme-preview-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-preview-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--hover-border);
+    box-shadow: var(--hover-shadow);
+}
+
+.theme-preview-card.active {
+    border-color: var(--accent);
+    background-color: var(--hover-card-bg);
+    box-shadow: var(--hover-shadow);
+}
+
+.preview-window {
+    width: 100%;
+    height: 62px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-page);
+    display: flex;
+    flex-direction: column;
+}
+
+.pw-header {
+    height: 12px;
+    background-color: var(--bg-header);
+}
+
+.pw-body {
+    flex: 1;
+    padding: 5px;
+    display: flex;
+}
+
+.pw-col {
+    flex: 1;
+    background-color: var(--bg-column);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pw-card {
+    height: 13px;
+    background-color: var(--bg-card);
+    border-radius: 2px;
+}
+
+.pw-btn {
+    width: 28px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 2px;
+    align-self: flex-end;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* === ШАПКА === */
+header {
+    background-color: var(--bg-header);
+    color: var(--text-header);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 { font-size: 20px; }
+
+.tabs-nav { display: flex; gap: 10px; }
+
+.tab-btn {
+    background: transparent;
+    color: var(--text-header);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tab-btn.active {
+    background-color: #ffffff;
+    color: #222222;
+    font-weight: bold;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* === ВАША СЕТКА ИЗ 5 ОКОН === */
+.columns-container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: 150px 280px 210px;
+    grid-template-areas:
+        "left-top    center-top    right-full"
+        "left-bottom center-top    right-full"
+        "left-bottom center-bottom right-full";
+    gap: 16px;
+    padding: 16px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.col-1 { grid-area: left-top; display: flex; flex-direction: column; }
+.col-2 { grid-area: left-bottom; display: flex; flex-direction: column; }
+.col-3 { grid-area: center-top; display: flex; flex-direction: column; }
+.col-4 { grid-area: center-bottom; display: flex; flex-direction: column; }
+.col-5 { grid-area: right-full; display: flex; flex-direction: column; }
+
+.column {
+    background-color: var(--bg-column);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.block-header h2 { font-size: 16px; }
+
+.scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.small-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* === 1. УВЕДОМЛЕНИЯ === */
+.badge {
+    background-color: #e74c3c;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.notif-item {
+    font-size: 13px;
+    padding: 7px 10px;
+    background-color: var(--bg-card);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+}
+
+.notif-item.unread {
+    border-left-color: var(--accent);
+    font-weight: 600;
+}
+
+/* === 2. БИБЛИОТЕКА (ПОИСК И ФИЛЬТР) === */
+.search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    margin-bottom: 8px;
+    outline: none;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 5px;
+    font-size: 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.items-list { list-style: none; }
+
+.work-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    background-color: var(--bg-card);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 14px;
+}
+
+.work-item.active {
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.open-edit-btn {
+    padding: 3px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-column);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* === 3 и 4. ПРОСТРАНСТВА === */
+.spaces-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.space-card {
+    padding: 10px 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.space-card:hover { border-color: var(--accent); }
+.space-card span { font-size: 12px; color: var(--text-muted); }
+
+/* === 5. ИНФО-СВОДКА (ЗАМЕТКИ) === */
+.work-subtitle {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.notes-textarea {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+}
+/* === КАТЕГОРИИ В 5-М БЛОКЕ (ИНФО-СВОДКА) === */
+.notes-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.note-cat-btn {
+    flex: 1;
+    min-width: 70px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.note-cat-btn:hover {
+    color: var(--text-main);
+    border-color: var(--accent);
+}
+
+.note-cat-btn.active {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+.notes-tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* Строго 5 равных колонок в 1 ряд */
+    gap: 3px;
+    width: 100%;
+}
+
+.note-cat-btn {
+    display: flex;
+    flex-direction: column; /* Иконка сверху, текст снизу */
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    font-size: 10px;
+    line-height: 1.2;
+    min-width: 0;           /* Позволяет кнопкам сжиматься под ширину колонки */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* === ВЛОЖЕННЫЕ КАРТОЧКИ (ДОСЬЕ) В 5-М БЛОКЕ === */
+.note-cards-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.note-subtab-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-subtab-btn.active {
+    background-color: var(--text-main);
+    color: var(--bg-column);
+    border-color: var(--text-main);
+    font-weight: 600;
+}
+
+.note-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.note-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.note-card-title-input {
+    flex: 1;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-bottom: 1px dashed var(--border-color);
+    background: transparent;
+    color: var(--text-main);
+    padding: 3px 0;
+    outline: none;
+}
+/* === СПИСОК КАРТОЧЕК (ДОСЬЕ) В 5-М БЛОКЕ === */
+.note-cards-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 4px;
+}
+
+.note-list-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.15s;
+}
+
+.note-list-card:hover {
+    border-color: var(--accent);
+}
+
+.note-list-card-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.note-mini-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.note-add-list-btn {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px dashed var(--border-color);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.note-add-list-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.note-back-bar {
+    margin-bottom: 8px;
+}
+
+/* === ФОТО-РЕФЕРЕНС В КАРТОЧКЕ ЗАМЕТОК === */
+.note-image-preview-box {
+    position: relative;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    max-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.note-image-preview-box img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.remove-img-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-img-btn:hover {
+    background: #e74c3c;
+}
+
+/* === РЕДАКТОР ТЕКСТА === */
+.editor-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: var(--bg-column);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 100px);
+}
+
+.editor-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.title-input {
+    flex: 1;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-main);
+    padding: 4px 0;
+    outline: none;
+}
+
+.type-tag {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.book-textarea {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 16px;
+    line-height: 1.6;
+    outline: none;
+}
+
+.primary-btn {
+    background-color: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+/* === ПАНЕЛЬ ГЛАВ В РЕДАКТОРЕ === */
+.editor-workspace {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.chapters-sidebar {
+    width: 230px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chapters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.chapters-list {
+    list-style: none;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chapter-item {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: var(--bg-column);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chapter-item.active {
+    border-color: var(--accent);
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.editor-main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chapter-title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.chapter-name-input {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-bottom: 1px dashed var(--border-color);
+    background: transparent;
+    color: var(--text-main);
+    padding: 4px 0;
+    outline: none;
+}
+
+.editor-footer {
+    margin-top: 8px;
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .editor-workspace { flex-direction: column; }
+    .chapters-sidebar { width: 100%; max-height: 140px; }
+}
+/* === КНОПКИ УПРАВЛЕНИЯ В СПИСКЕ ТЕКСТОВ === */
+.work-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.delete-work-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.delete-work-btn:hover {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+/* === ОКНО СОЗДАНИЯ ПРОСТРАНСТВА И ВЫБОРА АВТОРОВ === */
+.create-modal-body {
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.select-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.authors-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px;
+    background-color: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.author-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.author-option:hover {
+    background-color: var(--bg-column);
+}
+/* === КНОПКИ ПРИГЛАШЕНИЙ В УВЕДОМЛЕНИЯХ === */
+.notif-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.notif-btn {
+    flex: 1;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.notif-btn.accept {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+.notif-btn.decline {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+/* === МОДАЛЬНОЕ ОКНО ЧАТА === */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background-color: var(--bg-column);
+    width: 500px;
+    max-width: 92%;
+    height: 70vh;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.modal-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg-card {
+    background-color: var(--bg-card);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.fragment-card {
+    border-left: 4px solid var(--accent);
+    font-family: Georgia, serif;
+}
+
+.msg-author {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-family: sans-serif;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 8px;
+}
+
+.modal-footer input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+/* === КНОПКА УДАЛЕНИЯ ПРОСТРАНСТВА === */
+.space-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-space-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.delete-space-btn:hover {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+/* === КНОПКИ ОЧИСТКИ УВЕДОМЛЕНИЙ === */
+.clear-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+.notif-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.notif-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.notif-close-btn:hover {
+    color: #e74c3c;
+}
+
+/* === НАСТРОЙКИ === */
+.settings-box {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: var(--bg-column);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.theme-select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+@media (max-width: 900px) {
+    .columns-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "left-top"
+            "left-bottom"
+            "center-top"
+            "center-bottom"
+            "right-full";
+    }
+}
+/* === ЭКРАН АВТОРИЗАЦИИ И ПРОФИЛЬ === */
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-page);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-overlay.hidden {
+    display: none;
+}
+
+.auth-box {
+    background-color: var(--bg-column);
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    width: 360px;
+    max-width: 90%;
+    text-align: center;
+}
+
+.auth-box h2 {
+    margin-bottom: 20px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auth-tab.active {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.auth-input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-error {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+.full-width {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+}
+/* Контейнер сообщений в чате */
+.modal-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+
+/* Отдельный блок (карточка) сообщения */
+.chat-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+}
+
+/* Блок вашего собственного сообщения (прижат вправо и выделен) */
+.chat-msg.mine {
+    align-self: flex-end;
+    background: var(--bg-primary);
+    border-color: var(--accent-color, #4a90e2);
+}
+/* =========================================================
+   ПЛАВНЫЕ АНИМАЦИИ ПРИ НАВЕДЕНИИ (HOVER EFFECTS)
+   ========================================================= */
+
+/* 1. Общая плавность переходов для интерактивных элементов */
+button,
+.column,
+.work-item,
+.space-card,
+.note-list-card,
+.chapter-item,
+.notif-item,
+.tab-btn,
+.filter-btn,
+.note-cat-btn {
+    transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+                box-shadow 0.22s ease,
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                opacity 0.2s ease;
+}
+
+/* 2. Лёгкое подсвечивание 5 главных колонок при наведении */
+.column:hover {
+    border-color: var(--hover-border);
+    box-shadow: var(--hover-shadow);
+}
+
+/* 3. Карточки книг, пространств, заметок и глав — лёгкий сдвиг вправо */
+.work-item:hover,
+.note-list-card:hover,
+.chapter-item:hover,
+.notif-item:hover {
+    transform: translateX(4px);
+    background-color: var(--hover-card-bg);
+    border-color: var(--hover-border);
+}
+
+/* 4. Карточки общих и личных пространств — эффект лёгкого приподнимания */
+.space-card:hover {
+    transform: translateY(-3px);
+    background-color: var(--hover-card-bg);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--hover-border);
+}
+
+/* 5. Основные кнопки и плюсики (+) — мягкий подъём и отклик при нажатии */
+.primary-btn:hover,
+.small-btn:hover,
+.open-edit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    filter: brightness(1.06);
+}
+
+.primary-btn:active,
+.small-btn:active,
+.open-edit-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* 6. Кнопки удаления (корзины и крестики) — лёгкое покачивание и акцент */
+.delete-work-btn:hover,
+.notif-close-btn:hover,
+.close-btn:hover {
+    transform: scale(1.18) rotate(8deg);
+    color: #e53935;
+}
+
+/* 7. Профиль в шапке (аватарка и никнейм) */
+#current-user-name:hover {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-color) !important;
+    transform: translateY(-1px);
+}
+
+#current-user-name:hover img,
+#current-user-name:hover span:first-child {
+    transform: scale(1.1) rotate(-4deg);
+    transition: transform 0.25s ease;
+}
+
+/* 8. Карточки выбора спутников в Настройках */
+#pet-selector-grid button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+#pet-selector-grid button:hover img,
+#pet-selector-grid button:hover div {
+    animation: gentleWiggle 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes gentleWiggle {
+    0%   { transform: rotate(-5deg) scale(1.05); }
+    100% { transform: rotate(5deg) scale(1.05); }
+}
+/* =========================================================
+   АНИМАЦИИ ДЛЯ ВКЛАДОК, ФИЛЬТРОВ И КНОПКИ «ВЫЙТИ»
+   ========================================================= */
+
+/* 1. Вкладки в шапке (Обзор, Редактор текста, Настройки) */
+.tabs-nav .tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.tabs-nav .tab-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--hover-card-bg);
+    color: var(--text-main);
+    border-color: var(--hover-border);
+}
+
+/* Выезжающая снизу цветная полоска при наведении на вкладку */
+.tabs-nav .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--hover-border);
+    transition: width 0.25s ease, left 0.25s ease;
+}
+
+.tabs-nav .tab-btn:hover::after {
+    width: 80%;
+    left: 10%;
+}
+
+/* 2. Кнопка «Выйти» в шапке (справа) */
+.user-panel .tab-btn:hover {
+    transform: translateY(-2px);
+    background-color: rgba(229, 57, 53, 0.15);
+    border-color: #e53935;
+    color: #ff6b6b;
+}
+
+.user-panel .tab-btn:active {
+    transform: scale(0.96);
+}
+
+/* 3. Кнопки фильтра в библиотеке (Все, Книги, Стихи) */
+.filter-btn:hover:not(.active) {
+    transform: translateY(-1px);
+    border-color: var(--hover-border);
+    background-color: var(--hover-card-bg);
+    color: var(--text-main);
+}
+
+.filter-btn:active {
+    transform: scale(0.96);
+}
+
+/* 4. Вкладки категорий в Инфо-сводке (Герои, Мир, Сюжет, Сцены, Идеи) */
+.note-cat-btn:hover:not(.active) {
+    transform: translateY(-2px);
+    border-color: var(--hover-border);
+    background-color: var(--hover-card-bg);
+    color: var(--text-main);
+}
+
+.note-cat-btn:hover span:first-child {
+    transform: scale(1.18);
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+/* 5. Вспомогательные кнопки («Очистить», «← К списку», «Удалить главу», «👥 Участники») */
+.clear-btn:hover {
+    transform: translateY(-1px);
+    background-color: var(--hover-card-bg);
+    border-color: var(--hover-border);
+    color: var(--text-main);
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.pet-interactive {
+    cursor: grab;
+    pointer-events: auto; /* Разрешаем клики и зажатие */
+    user-select: none;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Выделяем только ту карточку, у которой в JS задана синяя рамка */
+#pet-selector-grid button[style*="#4a90e2"],
+#pet-selector-grid button[style*="74, 144, 226"],
+#pet-selector-grid button[style*="#3b82f6"],
+#pet-selector-grid button[style*="59, 130, 246"],
+#pet-selector-grid button[style*="#2563eb"],
+#pet-selector-grid button[style*="37, 99, 235"],
+#pet-selector-grid button.active {
+    border-color: var(--accent) !important;
+    background-color: var(--hover-card-bg) !important;
+    box-shadow: var(--hover-shadow) !important;
+}
+
+/* При наведении просто чуток увеличивается */
+.pet-interactive:hover {
+    transform: scale(1.1);
+}
+
+/* При поглаживании курсор меняется на сжатую ладонь */
+.pet-interactive.is-petting {
+    cursor: grabbing;
+    transform: scale(1.14);
+}
+
+/* Встряска при ударе */
+.pet-interactive.is-hit {
+    animation: petHitShake 0.4s ease;
+}
+
+@keyframes petHitShake {
+    0%   { transform: scale(1.1) translate(0, 0); }
+    25%  { transform: scale(0.92) translate(-6px, 4px) rotate(-8deg); }
+    50%  { transform: scale(1.05) translate(6px, -3px) rotate(8deg); }
+    75%  { transform: scale(0.96) translate(-4px, 2px) rotate(-4deg); }
+    100% { transform: scale(1.0) translate(0, 0); }
+}
+/* === НАЛОЖЕНИЕ ОРНАМЕНТА НА БЛОКИ === */
+.column,
+.settings-box,
+.editor-container,
+.modal-content {
+    position: relative;
+}
+
+.column::before,
+.settings-box::before,
+.editor-container::before,
+.modal-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--bg-pattern);
+    background-size: var(--pattern-size, auto);
+    background-position: var(--pattern-pos, 0 0);
+    opacity: var(--pattern-opacity, 0.06);
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+}
+
+.column > *,
+.settings-box > *,
+.editor-container > *,
+.modal-content > * {
+    position: relative;
+    z-index: 1;
+}
+/* Делаем саму колонку базой для позиционирования питомца */
+.col-2,
+.column {
+    position: relative;
+}
+
+/* Настраиваем размер и положение выглядывающего спутника */
+.pet-interactive {
+    position: absolute;
+    bottom: -10px;       /* Слегка прячем нижний край за границу блока */
+    right: 16px;         /* Положение справа (или left: 50%; transform: translateX(-50%); для центра) */
+    width: 115px;        /* Аккуратный компактный размер */
+    height: auto;
+    z-index: 2;          /* Поверх фона, но не мешает кликам по заголовку */
+    pointer-events: auto;
+    user-select: none;
+    transform-origin: bottom center;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* При наведении кот чуть выше выглядывает из-за края блока */
+.pet-interactive:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+.col-2 .scroll-area {
+    padding-bottom: 90px;
+}
+/* Колонка «Мои тексты» как контейнер для питомца */
+.col-2 {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Сама картинка/контейнер питомца внутри колонки */
+.col-2 .pet-interactive,
+.col-2 img[src*="cat"],
+.col-2 img[src*="pet"],
+.col-2 > div:not(.block-header):not(.search-input):not(.filter-bar):not(.scroll-area) {
+    position: absolute !important;
+    bottom: -15px !important;   /* Прижимаем к самому низу блока */
+    left: 50% !important;       /* Ставим по центру (или замените на right: 16px; left: auto;) */
+    transform: translateX(-50%) !important;
+    width: 130px !important;    /* Нормальный компактный размер */
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    pointer-events: auto !important;
+}
+
+/* При наведении кот слегка приподнимается снизу */
+.col-2 .pet-interactive:hover,
+.col-2 img[src*="cat"]:hover {
+    transform: translateX(-50%) translateY(-10px) !important;
+}
+/* =========================================================
+   ПОЗИЦИОНИРОВАНИЕ СПУТНИКОВ (В ОБЗОРЕ И В РЕДАКТОРЕ)
+   ========================================================= */
+
+/* Делаем колонку «Мои тексты» и блоки редактора базой для позиционирования */
+.col-2,
+.editor-container,
+.chapters-sidebar,
+.editor-main-area {
+    position: relative !important;
+}
+
+.col-2 {
+    overflow: hidden !important;
+}
+
+/* 1. Спутник в блоке «Мои тексты» (Обзор) */
+.col-2 .pet-interactive,
+.col-2 > img[src*="-block"],
+.col-2 > div > img[src*="-block"] {
+    position: absolute !important;
+    bottom: -12px !important;   /* Аккуратно выглядывает из-за нижней границы */
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 125px !important;    /* Компактный размер, не мешает списку */
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 4 !important;
+    pointer-events: auto !important;
+}
+
+.col-2 .pet-interactive:hover,
+.col-2 > img[src*="-block"]:hover {
+    transform: translateX(-50%) translateY(-10px) !important;
+}
+
+/* 2. Спутник в Редакторе текста (гифка -editor.gif) */
+.editor-container .pet-interactive,
+.chapters-sidebar .pet-interactive,
+.editor-main-area .pet-interactive,
+#tab-editor img[src*="-editor"] {
+    position: absolute !important;
+    bottom: 0 !important;       /* Выглядывает снизу редактора */
+    right: 28px !important;     /* Справа внизу (чтобы не перекрывать главы слева) */
+    left: auto !important;
+    width: 110px !important;
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 5 !important;
+    pointer-events: auto !important;
+}
+
+.editor-container .pet-interactive:hover,
+#tab-editor img[src*="-editor"]:hover {
+    transform: translateY(-8px) scale(1.05) !important;
+}
+
+/* Подсветка выбранного спутника в Настройках под текущую тему */
+#pet-selector-grid button.active {
+    border-color: var(--accent) !important;
+    background-color: var(--hover-card-bg) !important;
+    box-shadow: var(--hover-shadow) !important;
+}
+/* === ПОЗИЦИОНИРОВАНИЕ СПУТНИКОВ === */
+.col-2,
+.editor-container {
+    position: relative !important;
+}
+/* Спутник в блоке «Мои тексты» (в правом нижнем углу) */
+.pet-top-peek.pet-companion-img {
+    position: absolute !important;
+    bottom: -10px !important;
+    right: 14px !important;     /* Ставим в правый нижний угол */
+    left: auto !important;      /* Убираем выравнивание по центру */
+    top: auto !important;
+    transform: none !important;
+    width: 115px !important;
+    height: auto !important;
+    z-index: 4 !important;
+    pointer-events: auto !important;
+    transition: transform 0.25s ease !important;
+}
+
+.pet-top-peek.pet-companion-img:hover {
+    transform: translateY(-8px) scale(1.04) !important;
+}
+
+/* Небольшой отступ снизу списка книг, чтобы кот не перекрывал кнопку удаления у последней книги */
+.col-2 .scroll-area {
+    padding-bottom: 85px;
+}
+
+/* Гифка спутника в Редакторе текста (справа внизу) */
+.pet-editor-corner.pet-companion-img {
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 24px !important;
+    left: auto !important;
+    top: auto !important;
+    width: 115px !important;
+    height: auto !important;
+    z-index: 5 !important;
+    pointer-events: auto !important;
+    transition: transform 0.25s ease !important;
+}
+
+.pet-editor-corner.pet-companion-img:hover {
+    transform: translateY(-6px) scale(1.04) !important;
+}
+/* Гифка спутника в Редакторе текста (сдвинута левее счётчика) */
+.pet-editor-corner.pet-companion-img {
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 220px !important;    /* Сдвинули левее, чтобы освободить счётчик справа */
+    left: auto !important;
+    top: auto !important;
+    width: 105px !important;    /* Чуть компактнее по высоте */
+    height: auto !important;
+    z-index: 5 !important;
+    pointer-events: auto !important;
+    transition: transform 0.25s ease !important;
+}
+/* Делаем область с полем ввода базой для питомца */
+.editor-main-area {
+    position: relative !important;
+}
+
+/* Питомец внутри окна ввода текста, поверх букв */
+.pet-editor-corner.pet-companion-img {
+    position: absolute !important;
+    bottom: 26px !important;    /* Ровно по нижней границе поля .book-textarea (над счётчиком) */
+    right: 18px !important;     /* В правом углу поля (с небольшим отступом от полосы прокрутки) */
+    left: auto !important;
+    top: auto !important;
+    width: 105px !important;
+    height: auto !important;
+    z-index: 10 !important;     /* Строго поверх текста внутри textarea */
+    pointer-events: auto !important;
+    transition: transform 0.25s ease !important;
+}
+
+.pet-editor-corner.pet-companion-img:hover {
+    transform: translateY(-6px) scale(1.04) !important;
+}
+/* === ЖЁСТКАЯ ПРИВЯЗКА СПУТНИКА В ПРАВЫЙ НИЖНИЙ УГОЛ «МОИХ ТЕКСТОВ» === */
+.col-2 {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.col-2 .pet-top-peek,
+.col-2 .pet-companion-img,
+.col-2 .pet-interactive,
+.col-2 > img {
+    position: absolute !important;
+    inset: auto 14px -10px auto !important; /* top: auto, right: 14px, bottom: -10px, left: auto */
+    transform: none !important;
+    width: 115px !important;
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+}
+
+.col-2 .pet-top-peek:hover,
+.col-2 .pet-companion-img:hover,
+.col-2 .pet-interactive:hover,
+.col-2 > img:hover {
+    transform: translateY(-8px) scale(1.04) !important;
+}
+
+.col-2 .scroll-area {
+    padding-bottom: 85px !important;
+}
+/* Питомец стоит ровно на нижней рамке поля ввода и не вылезает за неё */
+.pet-editor-corner.pet-companion-img {
+    position: absolute !important;
+    bottom: 26px !important;    /* Ровно по нижней линии поля .book-textarea */
+    right: 18px !important;
+    left: auto !important;
+    top: auto !important;
+    width: 105px !important;
+    height: auto !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+    transform-origin: bottom center !important; /* Точка опоры строго снизу */
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* При наведении кот остаётся приклеенным к рамке, но слегка вытягивается и наклоняет голову */
+.pet-editor-corner.pet-companion-img:hover {
+    transform: scale(1.07) rotate(-2deg) !important;
+}
