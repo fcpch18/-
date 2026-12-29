@@ -398,29 +398,6 @@ async function loginUser(email, password) {
   }
 }
 
-// Проверка активной сессии при загрузке или обновлении страницы
-        async function checkSession() {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (session && session.user) {
-                const meta = session.user.user_metadata || {};
-                const userId = meta.userId || session.user.email.split('@')[0];
-                const penName = meta.penName || userId;
-
-                const users = getUsersDB();
-                if (!users[userId]) {
-                    users[userId] = { penName, email: session.user.email };
-                    localStorage.setItem('writer-users-db', JSON.stringify(users));
-                }
-                loginSuccess(userId);
-            }
-        }
-
-        async function logoutUser() {
-            await supabaseClient.auth.signOut();
-            localStorage.removeItem('writer-current-user');
-            location.reload();
-        }
-
         checkSession();
 
         let authMode = 'login';
@@ -2382,6 +2359,34 @@ window.addEventListener('load', () => {
         initPetsSafe();
     }
 })();
+// Проверка активной сессии при загрузке или обновлении страницы
+async function checkSession() {
+    if (!supabaseClient) return;
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session && session.user) {
+        const meta = session.user.user_metadata || {};
+        const userId = meta.userId || session.user.email.split('@')[0];
+        const penName = meta.penName || userId;
+
+        const users = getUsersDB();
+        if (!users[userId]) {
+            users[userId] = { penName, email: session.user.email };
+            localStorage.setItem('writer-users-db', JSON.stringify(users));
+        }
+        loginSuccess(userId);
+    }
+}
+
+async function logoutUser() {
+    if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+    }
+    localStorage.removeItem('writer-current-user');
+    location.reload();
+}
+
+checkSession();
+
 </script>
 
 </body>
