@@ -393,24 +393,29 @@ async function loginUser(email, password) {
 }
 
 // Проверка активной сессии при загрузке или обновлении страницы
-async function checkSession() {
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  
-  if (session) {
-    const user = session.user;
-    const authorName = user.user_metadata.display_name;
-    console.log('Пользователь уже в системе:', authorName);
-    // Вызовите здесь вашу функцию показа личного кабинета / профиля
-  }
-}
+        async function checkSession() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session && session.user) {
+                const meta = session.user.user_metadata || {};
+                const userId = meta.userId || session.user.email.split('@')[0];
+                const penName = meta.penName || userId;
 
-checkSession();
+                const users = getUsersDB();
+                if (!users[userId]) {
+                    users[userId] = { penName, email: session.user.email };
+                    localStorage.setItem('writer-users-db', JSON.stringify(users));
+                }
+                loginSuccess(userId);
+            }
+        }
 
-// Функция ВЫХОДА
-async function logoutUser() {
-  await supabaseClient.auth.signOut();
-  location.reload();
-}
+        async function logoutUser() {
+            await supabaseClient.auth.signOut();
+            localStorage.removeItem('writer-current-user');
+            location.reload();
+        }
+
+        checkSession();
 
         let authMode = 'login';
         let currentUser = localStorage.getItem('writer-current-user') || null;
@@ -515,11 +520,16 @@ const petsCatalog = [
             alert(`✉️ Письмо отправлено на ${email}\n\nВаш код подтверждения: ${generatedCode}`);
         }
 
-        function handleAuth(event) {
+        async function handleAuth(event) {
             event.preventDefault();
             const password = document.getElementById('auth-password').value;
             const errorEl = document.getElementById('auth-error');
-            const users = getUsersDB();
+            errorEl.textContent = '';
+
+            if (password.length < 6) {
+                errorEl.textContent = 'Пароль должен быть не короче 6 символов!';
+                return;
+            }
 
             if (authMode === 'register') {
                 const penName = document.getElementById('reg-penname').value.trim();
@@ -529,28 +539,63 @@ const petsCatalog = [
 
                 if (!penName) { errorEl.textContent = 'Укажите псевдоним!'; return; }
                 if (!/^[a-z0-9_.-]{3,20}$/.test(userId)) { errorEl.textContent = 'ID: 3–20 латинских букв, цифр, _ или -'; return; }
-                if (users[userId]) { errorEl.textContent = 'Этот ID уже занят!'; return; }
                 if (!email || !email.includes('@')) { errorEl.textContent = 'Введите корректный Email!'; return; }
                 if (pendingVerification.purpose !== 'register' || pendingVerification.email !== email || pendingVerification.code !== code) {
                     errorEl.textContent = 'Неверный код почты! Нажмите кнопку «Код».';
                     return;
                 }
 
-                users[userId] = { penName, email, password };
+                // Регистрация в облаке Supabase
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: { penName: penName, userId: userId }
+                    }
+                });
+
+                if (error) {
+                    errorEl.textContent = 'Ошибка: ' + error.message;
+                    return;
+                }
+
+                // Сохраняем профиль локально для совместимости с интерфейсом
+                const users = getUsersDB();
+                users[userId] = { penName, email };
                 localStorage.setItem('writer-users-db', JSON.stringify(users));
                 pendingVerification = { email: '', code: '', purpose: '' };
+
                 loginSuccess(userId);
             } else {
                 const loginInput = document.getElementById('auth-login-id').value.trim().toLowerCase();
-                if (!loginInput) { errorEl.textContent = 'Введите ID или Email!'; return; }
-
-                let foundUserId = users[loginInput] ? loginInput : Object.keys(users).find(id => users[id].email?.toLowerCase() === loginInput);
-                if (!foundUserId || users[foundUserId].password !== password) {
-                    errorEl.textContent = 'Неверный ID/Email или пароль';
+                if (!loginInput || !loginInput.includes('@')) {
+                    errorEl.textContent = 'Для входа с любого устройства введите ваш Email!';
                     return;
                 }
-                loginSuccess(foundUserId);
+
+                // Вход через облако Supabase
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: loginInput,
+                    password: password
+                });
+
+                if (error) {
+                    errorEl.textContent = 'Неверный Email или пароль';
+                    return;
+                }
+
+                const meta = data.user.user_metadata || {};
+                const userId = meta.userId || data.user.email.split('@')[0];
+                const penName = meta.penName || userId;
+
+                const users = getUsersDB();
+                users[userId] = { penName, email: data.user.email };
+                localStorage.setItem('writer-users-db', JSON.stringify(users));
+
+                loginSuccess(userId);
             }
+        } // <--- Вот этой скобки у вас не хватало!
+
             // --- НАСТРОЙКИ ПРОФИЛЯ АВТОРА ---
 function loadProfileSettings() {
     if (!currentUser) return;
@@ -731,8 +776,6 @@ function saveProfileSettings() {
     msgEl.style.color = 'var(--success-color, #2e7d32)';
     msgEl.textContent = '✅ Настройки профиля успешно сохранены!';
 }
-
-        }
 
         function openResetPasswordMode() {
             document.getElementById('auth-form').style.display = 'none';
