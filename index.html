@@ -352,8 +352,66 @@
     </div>
 
 </section>
+<script src="https://jsdelivr.net"></script>
 
     <script>
+        // Подключение к вашему проекту Supabase
+const supabaseUrl = 'https://zuduszgscqstdaszvcci.supabase.co';
+const supabaseKey = 'sb_publishable_KwV8pmjTodFZCboARiUMpw_U8hVrHbV';
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+// Функция РЕГИСТРАЦИИ
+async function registerUser(email, password, authorName) {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { display_name: authorName }
+    }
+  });
+
+  if (error) {
+    alert('Ошибка регистрации: ' + error.message);
+  } else {
+    alert('Аккаунт создан! Теперь вы можете войти с любого устройства.');
+  }
+}
+
+// Функция ВХОДА
+async function loginUser(email, password) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert('Ошибка входа: ' + error.message);
+  } else {
+    console.log('Успешный вход:', data.user);
+    // Вызовите здесь вашу функцию показа личного кабинета / профиля
+  }
+}
+
+// Проверка активной сессии при загрузке или обновлении страницы
+async function checkSession() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  
+  if (session) {
+    const user = session.user;
+    const authorName = user.user_metadata.display_name;
+    console.log('Пользователь уже в системе:', authorName);
+    // Вызовите здесь вашу функцию показа личного кабинета / профиля
+  }
+}
+
+checkSession();
+
+// Функция ВЫХОДА
+async function logoutUser() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
+
         let authMode = 'login';
         let currentUser = localStorage.getItem('writer-current-user') || null;
         let appData = null;
