@@ -352,13 +352,19 @@
     </div>
 
 </section>
-<script src="https://jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 
     <script>
         // Подключение к вашему проекту Supabase
-const supabaseUrl = 'https://zuduszgscqstdaszvcci.supabase.co';
+const supabaseUrl = 'https://supabase.co';
 const supabaseKey = 'sb_publishable_KwV8pmjTodFZCboARiUMpw_U8hVrHbV';
-const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+let supabaseClient = null;
+if (window.supabase) {
+    supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+} else {
+    console.warn('Библиотека Supabase не загрузилась, проверьте интернет или CDN');
+}
 
 // Функция РЕГИСТРАЦИИ
 async function registerUser(email, password, authorName) {
@@ -521,6 +527,10 @@ const petsCatalog = [
         }
 
         async function handleAuth(event) {
+             if (!supabaseClient) {
+        alert('Нет связи с облачной базой. Попробуйте обновить страницу.');
+        return;
+    }
             event.preventDefault();
             const password = document.getElementById('auth-password').value;
             const errorEl = document.getElementById('auth-error');
