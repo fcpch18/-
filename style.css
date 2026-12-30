@@ -763,7 +763,7 @@ header h1 { font-size: 20px; }
     border: 1px solid var(--border-color);
 }
 
-/* Внешняя коробка с рамкой и полосой прокрутки */
+/* Внешняя коробка с прокруткой */
 .textarea-scroll-box {
     flex: 1;
     width: 100%;
@@ -771,14 +771,18 @@ header h1 { font-size: 20px; }
     border: 1px solid var(--border-color);
     border-radius: 8px;
     background-color: var(--bg-card);
-    padding: 16px 16px 240px 16px; /* 240px пустого места снизу для прокрутки! */
+    padding: 16px;
     cursor: text;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Само поле внутри: без рамки, без скролла, растягивается под текст */
+/* Само поле: автоматически растёт под весь текст без JS! */
 .book-textarea {
     width: 100%;
-    min-height: 100%;
+    flex-shrink: 0;
+    min-height: 200px;
+    field-sizing: content; /* Современное свойство Chrome/Edge: растягивает textarea ровно по тексту */
     resize: none;
     border: none;
     outline: none;
@@ -787,7 +791,14 @@ header h1 { font-size: 20px; }
     font-size: 16px;
     line-height: 1.6;
     overflow: hidden;
+}
+
+/* Пустая зона снизу внутри прокрутки, чтобы текст поднимался выше цыплёнка */
+.textarea-scroll-box::after {
+    content: '';
     display: block;
+    min-height: 220px; /* Высота пустого пространства ниже текста */
+    flex-shrink: 0;
 }
 
 .primary-btn {
