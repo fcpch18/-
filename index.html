@@ -1379,19 +1379,18 @@ function selectNewWorkType(type) {
             }
         }
 
-        function createSpace(type) {
-const modalTitle = document.getElementById('create-modal-title');
-if (modalTitle) {
-    modalTitle.textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
+function createSpace(type) {
+    creatingSpaceType = type; invitedAuthorsIds = new Array();
+    const modalTitle = document.getElementById('create-modal-title');
+    if (modalTitle) {
+        modalTitle.textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
+    }
+    document.getElementById('new-space-name').value = '';
+    document.getElementById('search-author-id-input').value = '';
+    document.getElementById('create-space-error').textContent = '';
+    renderSelectedAuthorsList();
+    document.getElementById('create-space-modal').classList.remove('hidden');
 }
-
-            document.getElementById('create-modal-title').textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
-            document.getElementById('new-space-name').value = '';
-            document.getElementById('search-author-id-input').value = '';
-            document.getElementById('create-space-error').textContent = '';
-            renderSelectedAuthorsList();
-            document.getElementById('create-space-modal').classList.remove('hidden');
-        }
 
         function closeCreateModal() { document.getElementById('create-space-modal').classList.add('hidden'); }
 
