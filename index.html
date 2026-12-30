@@ -471,7 +471,10 @@
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('tab-' + tabName).classList.add('active');
             if (clickedBtn) clickedBtn.classList.add('active');
-            if (tabName === 'editor' && selectedWorkId) loadWorkIntoEditor(selectedWorkId);
+            if (tabName === 'editor' && selectedWorkId) {
+                loadWorkIntoEditor(selectedWorkId);
+                if (typeof autoGrowEditor === 'function') autoGrowEditor();
+            }
         }
 
         const selector = document.getElementById('theme-selector');
