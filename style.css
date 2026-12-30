@@ -1755,36 +1755,3 @@ button,
 .pet-editor-corner.pet-companion-img:hover {
     transform: scale(1.07) rotate(-2deg) !important;
 }
-/* Делаем прокручиваемым весь блок .editor-main-area, а не сам textarea */
-.editor-main-area {
-    overflow-y: auto !important;
-    position: relative !important;
-}
-
-/* Текст идёт на всю ширину, а снизу остаётся 260px пустого места для прокрутки */
-.book-textarea {
-    flex: none !important;
-    overflow: hidden !important;
-    min-height: calc(100% - 75px) !important;
-    padding-bottom: 260px !important;
-    border-bottom: none !important;
-}
-
-/* Шапка с названием главы остаётся сверху при прокрутке */
-.chapter-title-bar {
-    position: sticky !important;
-    top: 0 !important;
-    background-color: var(--bg-column) !important;
-    z-index: 6 !important;
-    padding-bottom: 6px !important;
-}
-
-/* Цыплёнок остаётся сидеть в правом нижнем углу видимого окна, не уезжая вверх при прокрутке */
-.pet-editor-corner.pet-companion-img {
-    position: sticky !important;
-    bottom: 26px !important;
-    margin-left: auto !important;
-    margin-right: 18px !important;
-    margin-top: -115px !important;
-    pointer-events: none !important;
-}
