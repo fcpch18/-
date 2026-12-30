@@ -2097,6 +2097,16 @@ logoutUser();
         }
 
         checkSession();
+                // Автоматическая высота редактора, чтобы прокручивался весь блок с отступом снизу
+        function autoResizeEditor() {
+            const area = document.getElementById('editor-content');
+            if (!area) return;
+            area.style.height = 'auto';
+            area.style.height = (area.scrollHeight + 220) + 'px';
+        }
+        document.getElementById('editor-content')?.addEventListener('input', autoResizeEditor);
+        window.addEventListener('load', autoResizeEditor);
+
     </script>
 
 </body>

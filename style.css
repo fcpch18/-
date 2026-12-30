@@ -1760,3 +1760,24 @@ button,
     padding-bottom: 260px !important; /* Большой запас снизу */
     scroll-padding-bottom: 260px !important;
 }
+/* Делаем прокручиваемой саму область редактора, а не textarea */
+.editor-main-area {
+    overflow-y: auto !important;
+    position: relative !important;
+}
+
+.book-textarea {
+    overflow-y: hidden !important;     /* Убираем внутренний скролл textarea */
+    resize: none !important;
+    min-height: 100% !important;
+    padding-right: 115px !important;   /* Текст не заходит под спутника справа */
+    padding-bottom: 250px !important;  /* Теперь этот отступ ТОЧНО сработает при прокрутке! */
+}
+
+/* Фиксируем спутника в правом нижнем углу видимого окна, чтобы он не уезжал при прокрутке */
+.pet-editor-corner {
+    position: sticky !important;
+    bottom: 10px !important;
+    float: right !important;
+    pointer-events: none !important;   /* Чтобы сквозь картинку можно было кликать по тексту */
+}
