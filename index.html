@@ -352,6 +352,83 @@
     </div>
 
 </section>
+    <!-- МОДАЛЬНОЕ ОКНО: СОЗДАНИЕ КНИГИ ИЛИ СТИХА -->
+    <div id="create-work-modal" class="auth-overlay hidden">
+        <div class="auth-box" style="max-width: 380px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="margin: 0;">Новое произведение</h3>
+                <button type="button" class="clear-btn" onclick="closeCreateWorkModal()">✕</button>
+            </div>
+            <div class="auth-tabs" style="margin-bottom: 12px;">
+                <button type="button" id="type-btn-book" class="auth-tab active" onclick="selectNewWorkType('book')">📘 Книга</button>
+                <button type="button" id="type-btn-poem" class="auth-tab" onclick="selectNewWorkType('poem')">🪶 Стих</button>
+            </div>
+            <input type="text" id="new-work-title" class="auth-input" placeholder="Название произведения...">
+            <p id="create-work-error" class="auth-error"></p>
+            <button type="button" class="primary-btn full-width" onclick="confirmCreateWork()">Создать</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: СОЗДАНИЕ ПРОСТРАНСТВА -->
+    <div id="create-space-modal" class="auth-overlay hidden">
+        <div class="auth-box" style="max-width: 400px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 id="create-modal-title" style="margin: 0;">Новое пространство</h3>
+                <button type="button" class="clear-btn" onclick="closeCreateModal()">✕</button>
+            </div>
+            <input type="text" id="new-space-name" class="auth-input" placeholder="Название пространства или диалога...">
+            <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+                <input type="text" id="search-author-id-input" class="auth-input" placeholder="ID автора для приглашения" style="margin-bottom: 0; flex: 1;">
+                <button type="button" class="small-btn" onclick="addAuthorByIdToSpace()" style="width: auto; padding: 0 12px;">+</button>
+            </div>
+            <div id="selected-authors-list" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 120px; overflow-y: auto;"></div>
+            <p id="create-space-error" class="auth-error"></p>
+            <button type="button" class="primary-btn full-width" onclick="confirmCreateSpace()">Создать пространство</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ЧАТ ПРОСТРАНСТВА -->
+    <div id="space-modal" class="auth-overlay hidden">
+        <div class="auth-box" style="max-width: 560px; width: 95%; display: flex; flex-direction: column; max-height: 85vh;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
+                <h3 id="modal-space-title" style="margin: 0;">Пространство</h3>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="small-btn" onclick="toggleSpaceMembersPanel()" title="Участники и контакты" style="width: auto; padding: 4px 8px; font-size: 12px;">👥 Участники</button>
+                    <button type="button" class="clear-btn" onclick="closeModal()">✕</button>
+                </div>
+            </div>
+
+            <div id="space-members-panel" style="display: none; background: var(--bg-secondary); padding: 10px; border-radius: 8px; margin-bottom: 10px; max-height: 180px; overflow-y: auto;">
+                <div style="font-size: 12px; font-weight: 600; margin-bottom: 6px;">Настройка отображения участников (только для вас):</div>
+                <input type="file" id="contact-avatar-input" accept="image/*" style="display: none;" onchange="handleContactAvatarUpload(event)">
+                <div id="space-members-custom-list" style="display: flex; flex-direction: column; gap: 6px;"></div>
+            </div>
+
+            <div id="modal-messages" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px; min-height: 220px; max-height: 400px; margin-bottom: 10px;"></div>
+
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="modal-input" class="auth-input" placeholder="Написать сообщение..." style="margin-bottom: 0; flex: 1;" onkeydown="if(event.key==='Enter') sendModalMessage()">
+                <button type="button" class="primary-btn" onclick="sendModalMessage()">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОДЕЛИТЬСЯ ФРАГМЕНТОМ -->
+    <div id="share-fragment-modal" class="auth-overlay hidden">
+        <div class="auth-box" style="max-width: 440px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="margin: 0;">📤 Поделиться фрагментом</h3>
+                <button type="button" class="clear-btn" onclick="closeShareFragmentModal()">✕</button>
+            </div>
+            <label style="font-size: 13px; display: block; margin-bottom: 4px;">Куда отправить:</label>
+            <select id="share-target-space" class="auth-input"></select>
+            <div id="share-fragment-preview" style="font-size: 12px; font-style: italic; background: var(--bg-secondary); padding: 8px; border-radius: 6px; max-height: 110px; overflow-y: auto; margin-bottom: 10px; white-space: pre-wrap;"></div>
+            <input type="text" id="share-fragment-comment" class="auth-input" placeholder="Комментарий к отрывку (необязательно)">
+            <p id="share-fragment-error" class="auth-error"></p>
+            <button type="button" class="primary-btn full-width" onclick="confirmShareFragment()">Отправить в чат</button>
+        </div>
+    </div>
+
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 
     <script>
