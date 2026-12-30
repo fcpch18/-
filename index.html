@@ -147,7 +147,7 @@
                     </div>
 
 <div class="textarea-scroll-box">
-    <textarea id="editor-content" class="book-textarea" placeholder="Пишите здесь..."></textarea>
+<textarea id="editor-content" class="book-textarea" placeholder="Пишите здесь..."></textarea>
 </div>
 
                     <div class="editor-footer" style="display: flex; justify-content: space-between; align-items: center;">
@@ -159,6 +159,7 @@
             </div>
         </div>
     </section>
+
     <section id="tab-settings" class="tab-content">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; max-width: 960px; margin: 30px auto; padding: 0 16px; align-items: start;">
 
@@ -276,7 +277,7 @@
                 <div id="pet-selector-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
             </div>
 
-            <!-- БЛОК 2: НАСТРОЙКИ ПРОФИЛЯ АВТОРА -->
+            <!-- БЛОК 2: НАСТРОЙКИ ПРОФИЛЯ АВТОРА И РЕЗЕРВНАЯ КОПИЯ -->
             <div class="settings-box" style="margin: 0; max-width: 100%;">
                 <h2 style="margin-bottom: 16px;">👤 Профиль автора</h2>
 
@@ -308,12 +309,30 @@
                 <p id="settings-profile-msg" style="font-size: 13px; margin-bottom: 10px;"></p>
                 <button type="button" class="primary-btn full-width" onclick="saveProfileSettings()">Сохранить изменения профиля</button>
 
-                                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0 14px 0;">
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0 14px 0;">
+
+                <h3 style="font-size: 16px; margin-bottom: 6px;">🛡️ Резервная копия мастерской</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+                    Сохраните все книги, стихи, инфо-сводку и пространства в файл, чтобы не потерять данные или перенести их на другое устройство.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+                    <button type="button" class="primary-btn full-width" onclick="exportWorkshopBackup()">💾 Скачать резервную копию (.json)</button>
+                    
+                    <input type="file" id="import-backup-input" accept=".json,application/json" style="display: none;" onchange="importWorkshopBackup(event)">
+                    <button type="button" class="clear-btn full-width" onclick="document.getElementById('import-backup-input').click()" style="padding: 9px; font-size: 13px; font-weight: 600;">📂 Восстановить из резервной копии</button>
+                </div>
+                <p id="backup-status-msg" style="font-size: 12px; margin-bottom: 10px;"></p>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0 14px 0;">
 
                 <button type="button" onclick="deleteUserAccount()" style="width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #e53935; background: transparent; color: #e53935; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#e53935'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#e53935';">
                     🗑️ Удалить профиль навсегда
                 </button>
             </div>
+
+        </div>
+    </section>
 
         </div>
     </section>
@@ -2772,6 +2791,151 @@ window.addEventListener('load', () => {
                 card.appendChild(commentEl);
                 list.appendChild(card);
             });
+        }
+        // === РЕЗЕРВНОЕ КОПИРОВАНИЕ И ВОССТАНОВЛЕНИЕ МАСТЕРСКОЙ ===
+        function exportWorkshopBackup() {
+            if (!currentUser || !appData) {
+                alert('Сначала войдите в аккаунт!');
+                return;
+            }
+
+            const users = getUsersDB();
+            const userProfile = users[currentUser] || {};
+            const mySpaces = getSharedSpaces().filter(sp => sp.members.includes(currentUser));
+            const savedPet = localStorage.getItem('user-pet-' + currentUser) || 'cat';
+            const savedTheme = localStorage.getItem('user-theme') || 'light';
+
+            const backupPayload = {
+                app: 'Моим пером',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                userId: currentUser,
+                profile: userProfile,
+                pet: savedPet,
+                theme: savedTheme,
+                data: appData,
+                spaces: mySpaces
+            };
+
+            const jsonString = JSON.stringify(backupPayload, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+
+            const dateStr = new Date().toISOString().slice(0, 10);
+            const safeUser = currentUser.replace(/[^a-z0-9_-]/gi, '_');
+            const fileName = `moim-perom-backup-${safeUser}-${dateStr}.json`;
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+
+            const msgEl = document.getElementById('backup-status-msg');
+            if (msgEl) {
+                msgEl.style.color = '#2e7d32';
+                msgEl.textContent = `✅ Копия сохранена: ${fileName}`;
+            }
+        }
+
+        function importWorkshopBackup(event) {
+            const file = event.target.files[0];
+            if (!file || !currentUser) return;
+
+            const msgEl = document.getElementById('backup-status-msg');
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+
+                    // Проверяем, что загружен именно файл резервной копии мастерской
+                    if (!parsed || parsed.app !== 'Моим пером' || !parsed.data || !Array.isArray(parsed.data.works)) {
+                        throw new Error('Неверный формат файла резервной копии.');
+                    }
+
+                    const worksCount = parsed.data.works.length;
+                    const backupDate = parsed.exportedAt
+                        ? new Date(parsed.exportedAt).toLocaleString('ru-RU')
+                        : 'неизвестно';
+
+                    const ok = confirm(
+                        `Найдена резервная копия от ${backupDate}.\n` +
+                        `Произведений в файле: ${worksCount} шт.\n\n` +
+                        `Текущие книги и заметки в этом браузере будут заменены данными из файла. Продолжить?`
+                    );
+
+                    if (!ok) return;
+
+                    // 1. Восстанавливаем книги, стихи, карточки и контакты
+                    appData = parsed.data;
+                    if (!appData.notifications) appData.notifications = [];
+                    saveData();
+
+                    // 2. Восстанавливаем профиль (псевдоним и аватарку, сохраняя текущий ID и почту)
+                    if (parsed.profile) {
+                        const users = getUsersDB();
+                        if (!users[currentUser]) users[currentUser] = {};
+                        if (parsed.profile.penName) users[currentUser].penName = parsed.profile.penName;
+                        if (parsed.profile.avatar !== undefined) users[currentUser].avatar = parsed.profile.avatar;
+                        localStorage.setItem('writer-users-db', JSON.stringify(users));
+                    }
+
+                    // 3. Восстанавливаем пространства из копии (объединяя с текущими без дублей)
+                    if (Array.isArray(parsed.spaces)) {
+                        const currentSpaces = getSharedSpaces();
+                        parsed.spaces.forEach(restoredSpace => {
+                            if (!restoredSpace.members.includes(currentUser)) {
+                                restoredSpace.members.push(currentUser);
+                            }
+                            const existingIdx = currentSpaces.findIndex(s => s.id === restoredSpace.id);
+                            if (existingIdx !== -1) {
+                                currentSpaces[existingIdx] = restoredSpace;
+                            } else {
+                                currentSpaces.push(restoredSpace);
+                            }
+                        });
+                        saveSharedSpaces(currentSpaces);
+                    }
+
+                    // 4. Восстанавливаем питомца и тему
+                    if (parsed.pet) {
+                        localStorage.setItem('user-pet-' + currentUser, parsed.pet);
+                        applyUserPet(parsed.pet);
+                        renderPetSelector();
+                    }
+                    if (parsed.theme) {
+                        localStorage.setItem('user-theme', parsed.theme);
+                        document.body.setAttribute('data-theme', parsed.theme);
+                        const sel = document.getElementById('theme-selector');
+                        if (sel) {
+                            sel.value = parsed.theme;
+                            sel.dispatchEvent(new Event('change'));
+                        }
+                    }
+
+                    // 5. Обновляем весь интерфейс
+                    loadUserData(currentUser);
+                    loadProfileSettings();
+                    renderEditorCheatsheet();
+
+                    if (msgEl) {
+                        msgEl.style.color = '#2e7d32';
+                        msgEl.textContent = `✅ Данные успешно восстановлены (${worksCount} произведений)!`;
+                    }
+                    alert('✅ Резервная копия успешно восстановлена!');
+                } catch (err) {
+                    if (msgEl) {
+                        msgEl.style.color = '#e53935';
+                        msgEl.textContent = '❌ Ошибка: ' + err.message;
+                    }
+                    alert('Не удалось прочитать файл копии: ' + err.message);
+                }
+            };
+
+            reader.readAsText(file, 'utf-8');
+            event.target.value = '';
         }
 
     </script>
