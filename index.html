@@ -468,6 +468,45 @@
             <button type="button" class="primary-btn full-width" onclick="executeWorkExport()">Скачать файл</button>
         </div>
     </div>
+        <!-- МОДАЛЬНОЕ ОКНО: СОВМЕСТНЫЙ ЧЕРНОВИК (РЕЖИМ БЕТА-РИДЕРА) -->
+    <div id="beta-reader-modal" class="auth-overlay hidden">
+        <div class="auth-box" style="max-width: 820px; width: 95%; display: flex; flex-direction: column; max-height: 88vh; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
+                <div>
+                    <h3 id="beta-work-title" style="margin: 0; font-size: 16px;">✍️ Совместный черновик</h3>
+                    <span id="beta-author-subtitle" style="font-size: 12px; color: var(--text-muted);"></span>
+                </div>
+                <button type="button" class="clear-btn" onclick="closeBetaReaderModal()">✕</button>
+            </div>
+
+            <div class="beta-workspace">
+                <!-- Левая колонка: текст отрывка -->
+                <div class="beta-text-pane">
+                    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">
+                        💡 Выделите мышкой любой фрагмент текста, чтобы оставить заметку на полях:
+                    </div>
+                    <div id="beta-excerpt-box" class="beta-excerpt-box"></div>
+                </div>
+
+                <!-- Правая колонка: панель заметок на полях -->
+                <div class="beta-notes-pane">
+                    <div id="beta-new-note-form" class="beta-new-note-form hidden">
+                        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">Выделенный фрагмент:</div>
+                        <div id="beta-selected-quote" class="beta-quote-preview"></div>
+                        <textarea id="beta-note-input" class="notes-textarea" rows="3" placeholder="Напишите правку, совет или реакцию..." style="min-height: 68px; margin-bottom: 8px;"></textarea>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" class="primary-btn" onclick="saveBetaMarginalNote()" style="flex: 1; padding: 6px;">Оставить заметку</button>
+                            <button type="button" class="clear-btn" onclick="cancelBetaSelection()">Отмена</button>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">📌 Заметки на полях:</div>
+                    <div id="beta-notes-list" class="scroll-area" style="display: flex; flex-direction: column; gap: 8px; flex: 1;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
 
 <script src="supabase.js"></script>
@@ -1463,6 +1502,21 @@ if (searchInput) searchInput.value = '';
                 authorSide.appendChild(nameStrong);
                 headerRow.appendChild(authorSide);
 
+                const rightControls = document.createElement('div');
+                rightControls.style.cssText = 'display: flex; align-items: center; gap: 4px;';
+
+                // Кнопка «В идеи» для сохранения удачной мысли из чата в выбранную книгу
+                if (m.text && selectedWorkId) {
+                    const ideaBtn = document.createElement('button');
+                    ideaBtn.type = 'button';
+                    ideaBtn.className = 'clear-btn';
+                    ideaBtn.title = 'Сохранить это сообщение в раздел «Идеи» текущей книги';
+                    ideaBtn.textContent = '💡 В идеи';
+                    ideaBtn.style.cssText = 'font-size: 10px; padding: 2px 6px;';
+                    ideaBtn.onclick = () => saveChatMessageToIdeas(m.text, authorName);
+                    rightControls.appendChild(ideaBtn);
+                }
+
                 if (m.sender === currentUser || isSpaceCreator) {
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
@@ -1471,25 +1525,37 @@ if (searchInput) searchInput.value = '';
                     delBtn.textContent = '✕';
                     delBtn.style.cssText = 'font-size: 11px; opacity: 0.7; padding: 0 4px;';
                     delBtn.onclick = () => deleteModalMessage(index);
-                    headerRow.appendChild(delBtn);
+                    rightControls.appendChild(delBtn);
                 }
 
+                headerRow.appendChild(rightControls);
                 div.appendChild(headerRow);
 
                 if (m.fragment) {
                     const quoteBox = document.createElement('div');
-                    quoteBox.style.cssText = 'margin: 4px 0 6px; padding: 8px 10px; background: rgba(0, 0, 0, 0.05); border-left: 3px solid var(--accent-color, #4a90e2); border-radius: 6px;';
+                    quoteBox.style.cssText = 'margin: 4px 0 6px; padding: 8px 10px; background: rgba(0, 0, 0, 0.05); border-left: 3px solid var(--accent); border-radius: 6px;';
 
                     const bookHeader = document.createElement('div');
                     bookHeader.style.cssText = 'font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;';
                     bookHeader.textContent = (m.fragment.workType === 'book' ? '📘 ' : '🪶 ') + m.fragment.workTitle;
 
                     const excerptText = document.createElement('div');
-                    excerptText.style.cssText = 'font-size: 13px; white-space: pre-wrap; font-style: italic;';
+                    excerptText.style.cssText = 'font-size: 13px; white-space: pre-wrap; font-style: italic; max-height: 150px; overflow-y: auto;';
                     excerptText.textContent = m.fragment.excerpt;
+
+                    const notesCount = (m.fragment.betaNotes || []).length;
+                    const betaBtn = document.createElement('button');
+                    betaBtn.type = 'button';
+                    betaBtn.className = 'clear-btn';
+                    betaBtn.style.cssText = 'margin-top: 8px; font-size: 12px; font-weight: 600; width: 100%; text-align: center; background: var(--bg-column);';
+                    betaBtn.textContent = notesCount > 0
+                        ? `✍️ Совместный черновик (Заметки: ${notesCount})`
+                        : '✍️ Открыть совместный черновик / Вычитать';
+                    betaBtn.onclick = () => openBetaReaderModal(index);
 
                     quoteBox.appendChild(bookHeader);
                     quoteBox.appendChild(excerptText);
+                    quoteBox.appendChild(betaBtn);
                     div.appendChild(quoteBox);
                 }
 
@@ -1501,9 +1567,10 @@ if (searchInput) searchInput.value = '';
                 }
 
                 c.appendChild(div);
-});
-c.scrollTop = c.scrollHeight;
-}
+            });
+            c.scrollTop = c.scrollHeight;
+        }
+
         let editingContactId = null;
 
         function getDisplayAuthorName(userId) {
@@ -2505,6 +2572,206 @@ window.addEventListener('load', () => {
             URL.revokeObjectURL(link.href);
 
             closeExportModal();
+        }
+        // === СОВМЕСТНЫЙ ЧЕРНОВИК (РЕЖИМ БЕТА-РИДЕРА) И ПЕРЕНОС В ИДЕИ ===
+        let activeBetaMsgIndex = null;
+        let currentBetaSelection = '';
+
+        function saveChatMessageToIdeas(text, authorName) {
+            const work = appData?.works?.find(w => w.id === selectedWorkId);
+            if (!work) {
+                alert('Сначала выберите книгу или стих на вкладке «Обзор»!');
+                return;
+            }
+            ensureWorkNotesStructure(work);
+            const targetKey = work.type === 'book' ? 'ideas' : 'imagery';
+            if (!work.notes[targetKey]) work.notes[targetKey] = [];
+
+            const shortTitle = text.length > 28 ? text.slice(0, 28) + '…' : text;
+            work.notes[targetKey].push({
+                id: 'nc' + Date.now(),
+                title: `Из чата: ${shortTitle}`,
+                content: `Автор мысли: ${authorName}\n\n${text}`,
+                isAdded: false,
+                chapterId: null
+            });
+            saveData();
+            selectWork(work.id);
+            renderEditorCheatsheet();
+            alert(`✅ Сохранено в Инфо-сводку произведения «${work.title}»!`);
+        }
+
+        function openBetaReaderModal(msgIndex) {
+            if (!activeModalSpace) return;
+            const spaces = getSharedSpaces();
+            const sp = spaces.find(s => s.id === activeModalSpace);
+            const msg = sp?.messages[msgIndex];
+            if (!msg || !msg.fragment) return;
+
+            activeBetaMsgIndex = msgIndex;
+            currentBetaSelection = '';
+
+            document.getElementById('beta-work-title').textContent = (msg.fragment.workType === 'book' ? '📘 ' : '🪶 ') + msg.fragment.workTitle;
+            document.getElementById('beta-author-subtitle').textContent = 'Автор отрывка: ' + getDisplayAuthorName(msg.sender);
+            document.getElementById('beta-excerpt-box').textContent = msg.fragment.excerpt;
+            document.getElementById('beta-new-note-form').classList.add('hidden');
+            document.getElementById('beta-note-input').value = '';
+
+            renderBetaMarginalNotes(msg);
+            document.getElementById('beta-reader-modal').classList.remove('hidden');
+        }
+
+        function closeBetaReaderModal() {
+            activeBetaMsgIndex = null;
+            currentBetaSelection = '';
+            document.getElementById('beta-reader-modal').classList.add('hidden');
+
+            // Обновляем счётчик заметок в открытом чате пространства
+            if (activeModalSpace) {
+                const sp = getSharedSpaces().find(s => s.id === activeModalSpace);
+                if (sp) renderModalMessages(sp);
+            }
+        }
+
+        // Отслеживаем выделение текста внутри окна совместного черновика
+        document.addEventListener('mouseup', () => {
+            const box = document.getElementById('beta-excerpt-box');
+            const modal = document.getElementById('beta-reader-modal');
+            if (!box || !modal || modal.classList.contains('hidden')) return;
+
+            const sel = window.getSelection();
+            const selectedStr = sel ? sel.toString().trim() : '';
+            if (selectedStr && box.contains(sel.anchorNode)) {
+                currentBetaSelection = selectedStr;
+                document.getElementById('beta-selected-quote').textContent = selectedStr;
+                document.getElementById('beta-new-note-form').classList.remove('hidden');
+                document.getElementById('beta-note-input').focus();
+            }
+        });
+
+        function cancelBetaSelection() {
+            currentBetaSelection = '';
+            document.getElementById('beta-note-input').value = '';
+            document.getElementById('beta-new-note-form').classList.add('hidden');
+            window.getSelection()?.removeAllRanges();
+        }
+
+        function saveBetaMarginalNote() {
+            const comment = document.getElementById('beta-note-input').value.trim();
+            if (!comment || !currentBetaSelection || activeModalSpace === null || activeBetaMsgIndex === null) return;
+
+            const spaces = getSharedSpaces();
+            const sp = spaces.find(s => s.id === activeModalSpace);
+            const msg = sp?.messages[activeBetaMsgIndex];
+            if (!msg || !msg.fragment) return;
+
+            if (!Array.isArray(msg.fragment.betaNotes)) msg.fragment.betaNotes = [];
+            msg.fragment.betaNotes.push({
+                id: 'bn' + Date.now(),
+                author: currentUser,
+                quote: currentBetaSelection,
+                comment: comment,
+                resolved: false
+            });
+
+            saveSharedSpaces(spaces);
+
+            // Уведомляем автора отрывка, если заметку оставил другой участник
+            if (msg.sender !== currentUser) {
+                pushNotificationToUser(msg.sender, `✍️ ${getDisplayAuthorName(currentUser)} оставил(а) заметку на полях к «${msg.fragment.workTitle}»`);
+            }
+
+            cancelBetaSelection();
+            renderBetaMarginalNotes(msg);
+        }
+
+        function toggleBetaNoteResolved(noteId) {
+            const spaces = getSharedSpaces();
+            const sp = spaces.find(s => s.id === activeModalSpace);
+            const msg = sp?.messages[activeBetaMsgIndex];
+            const note = msg?.fragment?.betaNotes?.find(n => n.id === noteId);
+            if (!note) return;
+
+            note.resolved = !note.resolved;
+            saveSharedSpaces(spaces);
+            renderBetaMarginalNotes(msg);
+        }
+
+        function deleteBetaNote(noteId) {
+            if (!confirm('Удалить эту заметку на полях?')) return;
+            const spaces = getSharedSpaces();
+            const sp = spaces.find(s => s.id === activeModalSpace);
+            const msg = sp?.messages[activeBetaMsgIndex];
+            if (!msg?.fragment?.betaNotes) return;
+
+            msg.fragment.betaNotes = msg.fragment.betaNotes.filter(n => n.id !== noteId);
+            saveSharedSpaces(spaces);
+            renderBetaMarginalNotes(msg);
+        }
+
+        function renderBetaMarginalNotes(msg) {
+            const list = document.getElementById('beta-notes-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            const notes = msg.fragment.betaNotes || [];
+            if (notes.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'font-size: 12px; color: var(--text-muted); text-align: center; padding: 20px 8px;';
+                empty.textContent = 'Пока нет заметок на полях. Выделите любую фразу в тексте слева, чтобы предложить правку.';
+                list.appendChild(empty);
+                return;
+            }
+
+            const isFragmentAuthor = msg.sender === currentUser;
+
+            notes.forEach(note => {
+                const card = document.createElement('div');
+                card.className = 'beta-note-card' + (note.resolved ? ' resolved' : '');
+
+                const topRow = document.createElement('div');
+                topRow.style.cssText = 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;';
+
+                const authorEl = document.createElement('strong');
+                authorEl.style.fontSize = '12px';
+                authorEl.textContent = '✍️ ' + getDisplayAuthorName(note.author);
+
+                const btns = document.createElement('div');
+                btns.style.cssText = 'display: flex; gap: 4px; align-items: center;';
+
+                const resolveBtn = document.createElement('button');
+                resolveBtn.type = 'button';
+                resolveBtn.className = 'clear-btn';
+                resolveBtn.style.cssText = 'font-size: 11px; padding: 2px 6px;';
+                resolveBtn.textContent = note.resolved ? '↩ Вернуть' : '✓ Учтено';
+                resolveBtn.onclick = () => toggleBetaNoteResolved(note.id);
+                btns.appendChild(resolveBtn);
+
+                if (note.author === currentUser || isFragmentAuthor) {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'notif-close-btn';
+                    delBtn.textContent = '✕';
+                    delBtn.onclick = () => deleteBetaNote(note.id);
+                    btns.appendChild(delBtn);
+                }
+
+                topRow.appendChild(authorEl);
+                topRow.appendChild(btns);
+
+                const quoteEl = document.createElement('div');
+                quoteEl.className = 'beta-quote-preview';
+                quoteEl.textContent = `«${note.quote}»`;
+
+                const commentEl = document.createElement('div');
+                commentEl.style.cssText = 'font-size: 13px; line-height: 1.4; white-space: pre-wrap;';
+                commentEl.textContent = note.comment;
+
+                card.appendChild(topRow);
+                card.appendChild(quoteEl);
+                card.appendChild(commentEl);
+                list.appendChild(card);
+            });
         }
 
     </script>
