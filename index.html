@@ -116,8 +116,12 @@
             <div class="editor-top">
                 <input type="text" id="editor-title" class="title-input" placeholder="Название произведения...">
                 <span id="editor-type-tag" class="type-tag">Книга</span>
+                <button type="button" id="zen-mode-btn" class="clear-btn" onclick="toggleZenMode()" title="Полноэкранный режим без отвлечений (Esc — выйти)" style="padding: 8px 12px; font-size: 13px; font-weight: 600;">🧘 Поток</button>
+                <button type="button" id="toggle-cheatsheet-btn" class="clear-btn" onclick="toggleEditorCheatsheet()" style="padding: 8px 12px; font-size: 13px; font-weight: 600;">🗂️ Шпаргалка</button>
+                <button type="button" id="export-work-btn" class="clear-btn" onclick="openExportModal()" style="padding: 8px 12px; font-size: 13px; font-weight: 600;">📥 Скачать</button>
                 <button type="button" id="share-editor-btn" class="primary-btn" onclick="openShareModal()">📤 Поделиться фрагментом</button>
             </div>
+
             <div class="editor-workspace">
                 <aside id="chapters-sidebar" class="chapters-sidebar">
                     <div class="chapters-header">
@@ -127,6 +131,15 @@
                     <ul id="chapters-list" class="chapters-list"></ul>
                 </aside>
                 <div class="editor-main-area">
+                                    <aside id="editor-cheatsheet-panel" class="cheatsheet-sidebar hidden">
+                    <div class="chapters-header">
+                        <strong>🗂️ Шпаргалка</strong>
+                        <button type="button" class="notif-close-btn" onclick="toggleEditorCheatsheet()" title="Закрыть">✕</button>
+                    </div>
+                    <div id="cheatsheet-cats" class="notes-tabs-bar" style="margin-bottom: 8px;"></div>
+                    <div id="cheatsheet-content" class="scroll-area" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </aside>
+
                     <div id="chapter-title-bar" class="chapter-title-bar">
                         <input type="text" id="editor-chapter-name" class="chapter-name-input" placeholder="Название главы...">
                         <button type="button" class="clear-btn" onclick="runTypograph()" title="Оформить кавычки-ёлочки, длинные тире и убрать лишние пробелы">🪄 Типограф</button>
@@ -428,6 +441,34 @@
             <button type="button" class="primary-btn full-width" onclick="confirmShareFragment()">Отправить в чат</button>
         </div>
     </div>
+        <!-- МОДАЛЬНОЕ ОКНО: ЭКСПОРТ РУКОПИСИ -->
+    <div id="export-work-modal" class="auth-overlay hidden">
+        <div class="auth-box" style="max-width: 400px; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="margin: 0;">📥 Экспорт рукописи</h3>
+                <button type="button" class="clear-btn" onclick="closeExportModal()">✕</button>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Что выгрузить:</label>
+                <select id="export-scope-select" class="auth-input" style="margin-bottom: 0;">
+                    <option value="all">📚 Всю книгу целиком (все главы)</option>
+                    <option value="current">📄 Только текущую главу / версию</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Формат файла:</label>
+                <select id="export-format-select" class="auth-input" style="margin-bottom: 0;">
+                    <option value="doc">📘 Документ Word (.doc) — с оформлением</option>
+                    <option value="txt">📝 Простой текст (.txt)</option>
+                </select>
+            </div>
+
+            <button type="button" class="primary-btn full-width" onclick="executeWorkExport()">Скачать файл</button>
+        </div>
+    </div>
+
 
 <script src="supabase.js"></script>
 
@@ -2222,6 +2263,248 @@ window.addEventListener('load', () => {
                 btn.textContent = '✅ Готово!';
                 setTimeout(() => { btn.textContent = oldText; }, 1500);
             }
+        }
+        // === ШПАРГАЛКА ИНФО-СВОДКИ В РЕДАКТОРЕ ===
+        let activeCheatsheetCat = 'characters';
+
+        function toggleEditorCheatsheet() {
+            const panel = document.getElementById('editor-cheatsheet-panel');
+            const container = document.querySelector('.editor-container');
+            if (!panel) return;
+
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            if (container) container.classList.toggle('with-cheatsheet', willOpen);
+
+            if (willOpen) {
+                renderEditorCheatsheet();
+            }
+        }
+
+        function renderEditorCheatsheet() {
+            const panel = document.getElementById('editor-cheatsheet-panel');
+            if (!panel || panel.classList.contains('hidden')) return;
+
+            const work = appData?.works?.find(w => w.id === selectedWorkId);
+            const catsBar = document.getElementById('cheatsheet-cats');
+            const contentBox = document.getElementById('cheatsheet-content');
+            catsBar.innerHTML = '';
+            contentBox.innerHTML = '';
+
+            if (!work) {
+                contentBox.innerHTML = '<div style="font-size: 12px; color: var(--text-muted);">Произведение не выбрано</div>';
+                return;
+            }
+
+            ensureWorkNotesStructure(work);
+            const categories = noteCategoriesConfig[work.type] || noteCategoriesConfig.book;
+            if (!categories.some(c => c.key === activeCheatsheetCat)) {
+                activeCheatsheetCat = categories[0].key;
+            }
+
+            catsBar.style.gridTemplateColumns = `repeat(${categories.length}, 1fr)`;
+
+            categories.forEach(cat => {
+                const items = work.notes[cat.key] || [];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'note-cat-btn' + (cat.key === activeCheatsheetCat ? ' active' : '');
+                const parts = cat.label.split(' ');
+                btn.title = parts[1];
+
+                const iconSpan = document.createElement('span');
+                iconSpan.style.fontSize = '13px';
+                iconSpan.textContent = parts[0];
+
+                const countSpan = document.createElement('span');
+                countSpan.textContent = items.length > 0 ? `${parts[1]} (${items.length})` : parts[1];
+
+                btn.appendChild(iconSpan);
+                btn.appendChild(countSpan);
+                btn.onclick = () => {
+                    activeCheatsheetCat = cat.key;
+                    renderEditorCheatsheet();
+                };
+                catsBar.appendChild(btn);
+            });
+
+            const cards = work.notes[activeCheatsheetCat] || [];
+            if (cards.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'font-size: 12px; color: var(--text-muted); text-align: center; padding: 16px 6px;';
+                empty.textContent = 'В этом разделе пока нет карточек';
+                contentBox.appendChild(empty);
+                return;
+            }
+
+            cards.forEach(card => {
+                const div = document.createElement('div');
+                div.className = 'cheatsheet-card';
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'cheatsheet-card-title';
+                const titleText = document.createElement('span');
+                titleText.textContent = card.title || 'Без названия';
+                titleRow.appendChild(titleText);
+
+                if (work.type === 'book' && activeCheatsheetCat === 'scenes' && card.isAdded) {
+                    const badge = document.createElement('span');
+                    badge.style.cssText = 'font-size: 10px; color: #2e7d32;';
+                    badge.textContent = '✓ В книге';
+                    titleRow.appendChild(badge);
+                }
+                div.appendChild(titleRow);
+
+                if (card.image) {
+                    const img = document.createElement('img');
+                    img.src = card.image;
+                    img.alt = card.title || 'Референс';
+                    div.appendChild(img);
+                }
+
+                if (card.content && card.content.trim()) {
+                    const body = document.createElement('div');
+                    body.className = 'cheatsheet-card-body';
+                    body.textContent = card.content;
+                    div.appendChild(body);
+                } else if (!card.image) {
+                    const emptyBody = document.createElement('div');
+                    emptyBody.style.cssText = 'font-size: 11px; color: var(--text-muted); font-style: italic;';
+                    emptyBody.textContent = 'Описание не заполнено';
+                    div.appendChild(emptyBody);
+                }
+
+                contentBox.appendChild(div);
+            });
+        }
+        // === РЕЖИМ «ПОТОК» (ДЗЕН-РЕЖИМ) ===
+        function toggleZenMode() {
+            const isZen = document.body.classList.toggle('zen-mode');
+            const btn = document.getElementById('zen-mode-btn');
+            if (btn) {
+                btn.textContent = isZen ? '✕ Выйти из потока' : '🧘 Поток';
+            }
+            if (isZen) {
+                document.getElementById('editor-content')?.focus();
+            }
+        }
+
+        // Выход из режима «Поток» по клавише Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('zen-mode')) {
+                toggleZenMode();
+            }
+        });
+        // === ЭКСПОРТ РУКОПИСИ (.DOC / .TXT) ===
+        function openExportModal() {
+            const work = appData?.works?.find(w => w.id === selectedWorkId);
+            if (!work) {
+                alert('Сначала выберите произведение!');
+                return;
+            }
+            const scopeSelect = document.getElementById('export-scope-select');
+            if (scopeSelect) {
+                if (work.type === 'poem') {
+                    scopeSelect.options[0].textContent = '🪶 Все версии стихотворения';
+                    scopeSelect.options[1].textContent = '📄 Только текущую версию';
+                    scopeSelect.value = 'current';
+                } else {
+                    scopeSelect.options[0].textContent = '📚 Всю книгу целиком (все главы)';
+                    scopeSelect.options[1].textContent = '📄 Только текущую главу';
+                    scopeSelect.value = 'all';
+                }
+            }
+            document.getElementById('export-work-modal').classList.remove('hidden');
+        }
+
+        function closeExportModal() {
+            document.getElementById('export-work-modal').classList.add('hidden');
+        }
+
+        function escapeHtmlForExport(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function executeWorkExport() {
+            const work = appData?.works?.find(w => w.id === selectedWorkId);
+            if (!work) return;
+
+            const scope = document.getElementById('export-scope-select').value;
+            const format = document.getElementById('export-format-select').value;
+            const authorName = getUserPenName(currentUser) || 'Автор';
+
+            const allItems = work.type === 'book' ? (work.chapters || []) : (work.versions || []);
+            const itemsToExport = scope === 'all'
+                ? allItems
+                : allItems.filter(i => i.id === selectedChapterId);
+
+            if (itemsToExport.length === 0) {
+                alert('Нет текста для выгрузки!');
+                return;
+            }
+
+            const safeFileName = (work.title || 'Рукопись').replace(/[\\/:*?"<>|]/g, '_');
+            let blob;
+            let fileName;
+
+            if (format === 'txt') {
+                let txt = `${work.title.toUpperCase()}\nАвтор: ${authorName}\n${'='.repeat(40)}\n\n`;
+                itemsToExport.forEach((item, idx) => {
+                    if (work.type === 'book' || itemsToExport.length > 1) {
+                        txt += `${item.title || 'Глава ' + (idx + 1)}\n${'-'.repeat(25)}\n\n`;
+                    }
+                    txt += `${item.content || ''}\n\n\n`;
+                });
+                blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' });
+                fileName = `${safeFileName}.txt`;
+            } else {
+                // Формируем аккуратный Word-документ (.doc)
+                let htmlBody = `
+                    <div style="text-align: center; margin-top: 80pt; margin-bottom: 60pt;">
+                        <p style="font-size: 14pt; color: #555; margin-bottom: 12pt;">${escapeHtmlForExport(authorName)}</p>
+                        <h1 style="font-size: 26pt; margin: 0;">${escapeHtmlForExport(work.title)}</h1>
+                    </div>
+                `;
+
+                itemsToExport.forEach((item, idx) => {
+                    const pageBreak = idx > 0 ? 'page-break-before: always;' : '';
+                    htmlBody += `<div style="${pageBreak}">`;
+                    if (work.type === 'book' || itemsToExport.length > 1) {
+                        htmlBody += `<h2 style="font-size: 16pt; margin-top: 24pt; margin-bottom: 14pt;">${escapeHtmlForExport(item.title || 'Глава ' + (idx + 1))}</h2>`;
+                    }
+                    const paragraphs = (item.content || '').split(/\r?\n/);
+                    paragraphs.forEach(p => {
+                        if (p.trim()) {
+                            htmlBody += `<p style="text-indent: 1.25cm; margin: 0 0 6pt 0; line-height: 1.5; text-align: justify;">${escapeHtmlForExport(p)}</p>`;
+                        } else {
+                            htmlBody += `<p style="margin: 0 0 6pt 0;">&nbsp;</p>`;
+                        }
+                    });
+                    htmlBody += `</div>`;
+                });
+
+                const docContent = `
+                    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
+                    <head><meta charset='utf-8'><title>${escapeHtmlForExport(work.title)}</title></head>
+                    <body style="font-family: 'Times New Roman', Georgia, serif; font-size: 13pt;">${htmlBody}</body>
+                    </html>
+                `;
+                blob = new Blob(['\uFEFF' + docContent], { type: 'application/msword;charset=utf-8' });
+                fileName = `${safeFileName}.doc`;
+            }
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+
+            closeExportModal();
         }
 
     </script>

@@ -1790,3 +1790,106 @@ button,
     background-color: var(--bg-card) !important;
     border-color: var(--accent) !important;
 }
+/* === ШПАРГАЛКА ИНФО-СВОДКИ В РЕДАКТОРЕ === */
+.editor-container.with-cheatsheet {
+    max-width: 1220px;
+}
+
+.cheatsheet-sidebar {
+    width: 270px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.cheatsheet-sidebar.hidden {
+    display: none !important;
+}
+
+.cheatsheet-card {
+    background-color: var(--bg-column);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.cheatsheet-card-title {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.cheatsheet-card-body {
+    color: var(--text-main);
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.cheatsheet-card img {
+    width: 100%;
+    max-height: 110px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 900px) {
+    .cheatsheet-sidebar {
+        width: 100%;
+        max-height: 220px;
+    }
+}
+/* === РЕЖИМ «ПОТОК» (ДЗЕН-РЕЖИМ РЕДАКТОРА) === */
+body.zen-mode header {
+    display: none !important;
+}
+
+body.zen-mode #tab-editor {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 500 !important;
+    background-color: var(--bg-page) !important;
+    padding: 16px !important;
+    overflow: hidden !important;
+}
+
+body.zen-mode .editor-container {
+    max-width: 820px !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* В режиме потока прячем список глав, шпаргалку и лишние кнопки */
+body.zen-mode #chapters-sidebar,
+body.zen-mode #editor-cheatsheet-panel,
+body.zen-mode #editor-type-tag,
+body.zen-mode #toggle-cheatsheet-btn,
+body.zen-mode #share-editor-btn,
+body.zen-mode #delete-chapter-btn {
+    display: none !important;
+}
+
+/* Делаем заголовок книги чуть компактнее, а кнопку выхода из Потока — заметной */
+body.zen-mode .title-input {
+    font-size: 16px !important;
+    opacity: 0.75;
+}
+
+body.zen-mode #zen-mode-btn {
+    background-color: var(--accent) !important;
+    color: #ffffff !important;
+    border-color: var(--accent) !important;
+}
