@@ -2097,7 +2097,19 @@ logoutUser();
         }
 
         checkSession();
-        
+                function syncEditorHeight() {
+            const area = document.getElementById('editor-content');
+            if (!area) return;
+            area.style.height = 'auto';
+            area.style.height = area.scrollHeight + 'px';
+        }
+        document.getElementById('editor-content')?.addEventListener('input', syncEditorHeight);
+        const origLoadItem = loadItemIntoEditor;
+        loadItemIntoEditor = function(work, itemId) {
+            origLoadItem(work, itemId);
+            syncEditorHeight();
+        };
+
     </script>
 
 </body>
