@@ -130,7 +130,10 @@
                         <input type="text" id="editor-chapter-name" class="chapter-name-input" placeholder="Название главы...">
                         <button id="delete-chapter-btn" class="clear-btn" onclick="deleteCurrentChapter()">🗑️ Удалить главу</button>
                     </div>
-                    <textarea id="editor-content" class="book-textarea" placeholder="Пишите здесь..."></textarea>
+<div class="textarea-scroll-box">
+    <textarea id="editor-content" class="book-textarea" placeholder="Пишите здесь..."></textarea>
+</div>
+
                     <div class="editor-footer" style="display: flex; justify-content: space-between; align-items: center;">
                         <span id="editor-word-count">Слов: 0</span>
                         <span id="editor-page-count">📄 Страниц: 0</span>
@@ -2099,6 +2102,20 @@ logoutUser();
         }
 
         checkSession();
+                function autoGrowEditor() {
+            const area = document.getElementById('editor-content');
+            if (!area) return;
+            area.style.height = 'auto';
+            area.style.height = area.scrollHeight + 'px';
+        }
+
+        document.getElementById('editor-content')?.addEventListener('input', autoGrowEditor);
+        document.querySelector('.textarea-scroll-box')?.addEventListener('click', (e) => {
+            if (e.target.classList.contains('textarea-scroll-box')) {
+                document.getElementById('editor-content')?.focus();
+            }
+        });
+
     </script>
 
 </body>

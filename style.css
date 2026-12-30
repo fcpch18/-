@@ -763,18 +763,31 @@ header h1 { font-size: 20px; }
     border: 1px solid var(--border-color);
 }
 
-.book-textarea {
+/* Внешняя коробка с рамкой и полосой прокрутки */
+.textarea-scroll-box {
     flex: 1;
     width: 100%;
-    resize: none;
+    overflow-y: auto;
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    padding: 16px;
     background-color: var(--bg-card);
+    padding: 16px 16px 240px 16px; /* 240px пустого места снизу для прокрутки! */
+    cursor: text;
+}
+
+/* Само поле внутри: без рамки, без скролла, растягивается под текст */
+.book-textarea {
+    width: 100%;
+    min-height: 100%;
+    resize: none;
+    border: none;
+    outline: none;
+    background: transparent;
     color: var(--text-main);
     font-size: 16px;
     line-height: 1.6;
-    outline: none;
+    overflow: hidden;
+    display: block;
 }
 
 .primary-btn {
