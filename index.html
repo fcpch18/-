@@ -1152,7 +1152,33 @@
             items.forEach(item => {
                 const li = document.createElement('li');
                 li.className = 'chapter-item' + (item.id === selectedChapterId ? ' active' : '');
-                li.textContent = item.title || 'Без названия';
+                li.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 6px;';
+
+                const titleSpan = document.createElement('span');
+                titleSpan.style.cssText = 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;';
+                titleSpan.textContent = item.title || 'Без названия';
+
+                const renameBtn = document.createElement('button');
+                renameBtn.type = 'button';
+                renameBtn.className = 'notif-close-btn';
+                renameBtn.title = 'Переименовать';
+                renameBtn.textContent = '✏️';
+                renameBtn.style.cssText = 'font-size: 11px; opacity: 0.7; flex-shrink: 0;';
+                renameBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    const newTitle = prompt('Новое название:', item.title || '');
+                    if (newTitle && newTitle.trim()) {
+                        item.title = newTitle.trim();
+                        if (item.id === selectedChapterId) {
+                            document.getElementById('editor-chapter-name').value = item.title;
+                        }
+                        saveData();
+                        renderSidebarList(work);
+                    }
+                };
+
+                li.appendChild(titleSpan);
+                li.appendChild(renameBtn);
                 li.onclick = () => { selectedChapterId = item.id; renderSidebarList(work); loadItemIntoEditor(work, item.id); };
                 list.appendChild(li);
             });
