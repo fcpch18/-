@@ -15,12 +15,12 @@
             <button class="tab-btn" onclick="openTab('editor', this)">📖 Редактор текста</button>
             <button class="tab-btn" onclick="openTab('settings', this)">⚙️ Настройки</button>
         </nav>
-       <div class="user-panel" style="display: flex; align-items: center; gap: 10px;">
-    <button type="button" id="current-user-name" onclick="openProfileFromHeader()" title="Открыть настройки профиля" style="display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid transparent; border-radius: 20px; padding: 4px 10px; cursor: pointer; color: inherit; font: inherit; transition: background 0.2s;">
-        <span>Автор</span>
-    </button>
-    <button class="tab-btn" onclick="logoutUser()">Выйти</button>
-</div>
+        <div class="user-panel" style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" id="current-user-name" onclick="openProfileFromHeader()" title="Открыть настройки профиля" style="display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid transparent; border-radius: 20px; padding: 4px 10px; cursor: pointer; color: inherit; font: inherit; transition: background 0.2s;">
+                <span>Автор</span>
+            </button>
+            <button class="tab-btn" onclick="logoutUser()">Выйти</button>
+        </div>
     </header>
 
     <main id="tab-home" class="tab-content active">
@@ -109,13 +109,13 @@
             </aside>
         </div>
     </main>
+
     <section id="tab-editor" class="tab-content">
         <div class="editor-container">
             <div class="editor-top">
                 <input type="text" id="editor-title" class="title-input" placeholder="Название произведения...">
                 <span id="editor-type-tag" class="type-tag">Книга</span>
-<button type="button" id="share-editor-btn" class="primary-btn" onclick="openShareModal()">📤 Поделиться фрагментом</button>
-
+                <button type="button" id="share-editor-btn" class="primary-btn" onclick="openShareModal()">📤 Поделиться фрагментом</button>
             </div>
             <div class="editor-workspace">
                 <aside id="chapters-sidebar" class="chapters-sidebar">
@@ -140,168 +140,166 @@
             </div>
         </div>
     </section>
+    <section id="tab-settings" class="tab-content">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; max-width: 960px; margin: 30px auto; padding: 0 16px; align-items: start;">
 
-<section id="tab-settings" class="tab-content">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; max-width: 960px; margin: 30px auto; padding: 0 16px; align-items: start;">
+            <!-- БЛОК 1: ОФОРМЛЕНИЕ И СПУТНИКИ -->
+            <div class="settings-box" style="margin: 0; max-width: 100%;">
+                <h2>🎨 Оформление</h2>
 
-        <!-- БЛОК 1: ОФОРМЛЕНИЕ И СПУТНИКИ -->
-        <div class="settings-box" style="margin: 0; max-width: 100%;">
-            <h2>🎨 Оформление</h2>
-
-            <div class="setting-item" style="flex-direction: column; align-items: flex-start; margin-bottom: 20px;">
-                <label style="margin-bottom: 12px; font-weight: 600;">Цветовая тема сайта:</label>
-                
-                <div class="themes-settings-wrapper">
-                    <!-- Группа 1: Светлые темы -->
-                    <div class="theme-group">
-                        <h4 class="theme-group-title">☀️ Светлые темы</h4>
-                        <div class="themes-grid">
-                            <button type="button" class="theme-preview-card" data-set-theme="light">
-                                <div class="preview-window" data-theme="light">
-                                    <div class="pw-header"></div>
-                                    <div class="pw-body">
-                                        <div class="pw-col">
-                                            <div class="pw-card"></div>
-                                            <div class="pw-btn"></div>
+                <div class="setting-item" style="flex-direction: column; align-items: flex-start; margin-bottom: 20px;">
+                    <label style="margin-bottom: 12px; font-weight: 600;">Цветовая тема сайта:</label>
+                    
+                    <div class="themes-settings-wrapper">
+                        <div class="theme-group">
+                            <h4 class="theme-group-title">☀️ Светлые темы</h4>
+                            <div class="themes-grid">
+                                <button type="button" class="theme-preview-card" data-set-theme="light">
+                                    <div class="preview-window" data-theme="light">
+                                        <div class="pw-header"></div>
+                                        <div class="pw-body">
+                                            <div class="pw-col">
+                                                <div class="pw-card"></div>
+                                                <div class="pw-btn"></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <span>Светлая</span>
-                            </button>
+                                    <span>Светлая</span>
+                                </button>
 
-                            <button type="button" class="theme-preview-card" data-set-theme="ocean">
-                                <div class="preview-window" data-theme="ocean">
-                                    <div class="pw-header"></div>
-                                    <div class="pw-body">
-                                        <div class="pw-col">
-                                            <div class="pw-card"></div>
-                                            <div class="pw-btn"></div>
+                                <button type="button" class="theme-preview-card" data-set-theme="ocean">
+                                    <div class="preview-window" data-theme="ocean">
+                                        <div class="pw-header"></div>
+                                        <div class="pw-body">
+                                            <div class="pw-col">
+                                                <div class="pw-card"></div>
+                                                <div class="pw-btn"></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <span>Речная гладь</span>
-                            </button>
+                                    <span>Речная гладь</span>
+                                </button>
 
-                            <button type="button" class="theme-preview-card" data-set-theme="forest">
-                                <div class="preview-window" data-theme="forest">
-                                    <div class="pw-header"></div>
-                                    <div class="pw-body">
-                                        <div class="pw-col">
-                                            <div class="pw-card"></div>
-                                            <div class="pw-btn"></div>
+                                <button type="button" class="theme-preview-card" data-set-theme="forest">
+                                    <div class="preview-window" data-theme="forest">
+                                        <div class="pw-header"></div>
+                                        <div class="pw-body">
+                                            <div class="pw-col">
+                                                <div class="pw-card"></div>
+                                                <div class="pw-btn"></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <span>Светлая поляна</span>
-                            </button>
+                                    <span>Светлая поляна</span>
+                                </button>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Группа 2: Тёмные темы -->
-                    <div class="theme-group">
-                        <h4 class="theme-group-title">🌙 Тёмные темы</h4>
-                        <div class="themes-grid">
-                            <button type="button" class="theme-preview-card" data-set-theme="dark">
-                                <div class="preview-window" data-theme="dark">
-                                    <div class="pw-header"></div>
-                                    <div class="pw-body">
-                                        <div class="pw-col">
-                                            <div class="pw-card"></div>
-                                            <div class="pw-btn"></div>
+                        <div class="theme-group">
+                            <h4 class="theme-group-title">🌙 Тёмные темы</h4>
+                            <div class="themes-grid">
+                                <button type="button" class="theme-preview-card" data-set-theme="dark">
+                                    <div class="preview-window" data-theme="dark">
+                                        <div class="pw-header"></div>
+                                        <div class="pw-body">
+                                            <div class="pw-col">
+                                                <div class="pw-card"></div>
+                                                <div class="pw-btn"></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <span>Тёмная</span>
-                            </button>
+                                    <span>Тёмная</span>
+                                </button>
 
-                            <button type="button" class="theme-preview-card" data-set-theme="deep-ocean">
-                                <div class="preview-window" data-theme="deep-ocean">
-                                    <div class="pw-header"></div>
-                                    <div class="pw-body">
-                                        <div class="pw-col">
-                                            <div class="pw-card"></div>
-                                            <div class="pw-btn"></div>
+                                <button type="button" class="theme-preview-card" data-set-theme="deep-ocean">
+                                    <div class="preview-window" data-theme="deep-ocean">
+                                        <div class="pw-header"></div>
+                                        <div class="pw-body">
+                                            <div class="pw-col">
+                                                <div class="pw-card"></div>
+                                                <div class="pw-btn"></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <span>Глубокие воды</span>
-                            </button>
+                                    <span>Глубокие воды</span>
+                                </button>
 
-                            <button type="button" class="theme-preview-card" data-set-theme="dark-forest">
-                                <div class="preview-window" data-theme="dark-forest">
-                                    <div class="pw-header"></div>
-                                    <div class="pw-body">
-                                        <div class="pw-col">
-                                            <div class="pw-card"></div>
-                                            <div class="pw-btn"></div>
+                                <button type="button" class="theme-preview-card" data-set-theme="dark-forest">
+                                    <div class="preview-window" data-theme="dark-forest">
+                                        <div class="pw-header"></div>
+                                        <div class="pw-body">
+                                            <div class="pw-col">
+                                                <div class="pw-card"></div>
+                                                <div class="pw-btn"></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <span>Тёмный лес</span>
-                            </button>
+                                    <span>Тёмный лес</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <select id="theme-selector" hidden>
+                    <option value="light">Светлая</option>
+                    <option value="dark">Тёмная</option>
+                    <option value="ocean">Океан</option>
+                    <option value="forest">Лес</option>
+                    <option value="deep-ocean">Глубокие воды</option>
+                    <option value="dark-forest">Тёмный лес</option>
+                </select>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 16px;">
+
+                <h3 style="font-size: 16px; margin-bottom: 6px;">🐾 Спутник Мастерской</h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Выберите зверушку, которая будет сопровождать вас в блоках и редакторе:</p>
+                <div id="pet-selector-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
             </div>
 
-            <select id="theme-selector" hidden>
-                <option value="light">Светлая</option>
-                <option value="dark">Тёмная</option>
-                <option value="ocean">Океан</option>
-                <option value="forest">Лес</option>
-                <option value="deep-ocean">Глубокие воды</option>
-                <option value="dark-forest">Тёмный лес</option>
-            </select>
+            <!-- БЛОК 2: НАСТРОЙКИ ПРОФИЛЯ АВТОРА -->
+            <div class="settings-box" style="margin: 0; max-width: 100%;">
+                <h2 style="margin-bottom: 16px;">👤 Профиль автора</h2>
 
-            <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 16px;">
-
-            <h3 style="font-size: 16px; margin-bottom: 6px;">🐾 Спутник Мастерской</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Выберите зверушку, которая будет сопровождать вас в блоках и редакторе:</p>
-            <div id="pet-selector-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
-        </div>
-
-
-        <!-- БЛОК 2: НАСТРОЙКИ ПРОФИЛЯ АВТОРА -->
-        <div class="settings-box" style="margin: 0; max-width: 100%;">
-            <h2 style="margin-bottom: 16px;">👤 Профиль автора</h2>
-
-            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-                <img id="settings-avatar-preview" src="" alt="Аватар" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); display: none;">
-                <div id="settings-avatar-placeholder" style="width: 64px; height: 64px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 24px;">✍️</div>
-                <div style="display: flex; flex-direction: column; gap: 6px;">
-                    <input type="file" id="settings-avatar-input" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
-                    <button type="button" class="small-btn" onclick="document.getElementById('settings-avatar-input').click()" style="width: auto; padding: 6px 12px; font-size: 12px;">📷 Загрузить фото</button>
-                    <button type="button" id="remove-avatar-btn" class="clear-btn" onclick="removeUserAvatar()" style="font-size: 12px; display: none;">Удалить фото</button>
+                <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+                    <img id="settings-avatar-preview" src="" alt="Аватар" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); display: none;">
+                    <div id="settings-avatar-placeholder" style="width: 64px; height: 64px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 24px;">✍️</div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <input type="file" id="settings-avatar-input" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                        <button type="button" class="small-btn" onclick="document.getElementById('settings-avatar-input').click()" style="width: auto; padding: 6px 12px; font-size: 12px;">📷 Загрузить фото</button>
+                        <button type="button" id="remove-avatar-btn" class="clear-btn" onclick="removeUserAvatar()" style="font-size: 12px; display: none;">Удалить фото</button>
+                    </div>
                 </div>
+
+                <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
+                    <label for="settings-penname">Творческий псевдоним:</label>
+                    <input type="text" id="settings-penname" class="auth-input" style="margin-bottom: 0;" placeholder="Ваш псевдоним">
+                </div>
+
+                <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
+                    <label for="settings-userid">Уникальный ID (для поиска в пространства):</label>
+                    <input type="text" id="settings-userid" class="auth-input" style="margin-bottom: 0;" placeholder="Латиница, цифры, _ или -">
+                </div>
+
+                <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
+                    <label for="settings-email">Электронная почта:</label>
+                    <input type="email" id="settings-email" class="auth-input" style="margin-bottom: 0;" placeholder="example@mail.ru">
+                </div>
+
+                <p id="settings-profile-msg" style="font-size: 13px; margin-bottom: 10px;"></p>
+                <button type="button" class="primary-btn full-width" onclick="saveProfileSettings()">Сохранить изменения профиля</button>
+
+                                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0 14px 0;">
+
+                <button type="button" onclick="deleteUserAccount()" style="width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #e53935; background: transparent; color: #e53935; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#e53935'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#e53935';">
+                    🗑️ Удалить профиль навсегда
+                </button>
             </div>
 
-            <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
-                <label for="settings-penname">Творческий псевдоним:</label>
-                <input type="text" id="settings-penname" class="auth-input" style="margin-bottom: 0;" placeholder="Ваш псевдоним">
-            </div>
-
-            <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
-                <label for="settings-userid">Уникальный ID (для поиска в пространства):</label>
-                <input type="text" id="settings-userid" class="auth-input" style="margin-bottom: 0;" placeholder="Латиница, цифры, _ или -">
-            </div>
-
-            <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 12px;">
-                <label for="settings-email">Электронная почта:</label>
-                <input type="email" id="settings-email" class="auth-input" style="margin-bottom: 0;" placeholder="example@mail.ru">
-            </div>
-
-            <p id="settings-profile-msg" style="font-size: 13px; margin-bottom: 10px;"></p>
-            <button type="button" class="primary-btn full-width" onclick="saveProfileSettings()">Сохранить изменения профиля</button>
-
-            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0 14px 0;">
-
-            <button type="button" onclick="deleteUserAccount()" style="width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #e53935; background: transparent; color: #e53935; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#e53935'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#e53935';">
-                🗑️ Удалить профиль навсегда
-            </button>
         </div>
+    </section>
 
-    </div>
-        <!-- ЭКРАН АВТОРИЗАЦИИ И ВОССТАНОВЛЕНИЯ ПАРОЛЯ -->
+    <!-- ЭКРАН АВТОРИЗАЦИИ И ВОССТАНОВЛЕНИЯ ПАРОЛЯ -->
     <div id="auth-screen" class="auth-overlay">
         <div class="auth-box" style="max-width: 380px;">
             <h2 style="margin-bottom: 16px;">✍️ Моим пером</h2>
@@ -312,7 +310,6 @@
             </div>
 
             <form id="auth-form" onsubmit="handleAuth(event)">
-                <!-- Поля для регистрации (скрыты при входе) -->
                 <div id="reg-fields" style="display: none;">
                     <input type="text" id="reg-penname" class="auth-input" placeholder="Творческий псевдоним">
                     <input type="text" id="reg-userid" class="auth-input" placeholder="Уникальный ID (латиница, цифры, _ или -)">
@@ -323,7 +320,6 @@
                     <input type="text" id="reg-code" class="auth-input" placeholder="Код подтверждения из почты">
                 </div>
 
-                <!-- Поля для входа -->
                 <input type="text" id="auth-login-id" class="auth-input" placeholder="Ваш ID или Email">
                 <input type="password" id="auth-password" class="auth-input" placeholder="Пароль" required>
 
@@ -335,7 +331,6 @@
                 <button type="submit" id="auth-submit-btn" class="primary-btn full-width">Войти</button>
             </form>
 
-            <!-- Блок сброса пароля -->
             <div id="reset-pass-box" style="display: none;">
                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Введите почту для получения кода сброса:</p>
                 <div style="display: flex; gap: 6px; margin-bottom: 10px;">
@@ -351,7 +346,6 @@
         </div>
     </div>
 
-</section>
     <!-- МОДАЛЬНОЕ ОКНО: СОЗДАНИЕ КНИГИ ИЛИ СТИХА -->
     <div id="create-work-modal" class="auth-overlay hidden">
         <div class="auth-box" style="max-width: 380px;">
@@ -429,51 +423,18 @@
         </div>
     </div>
 
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-
+    <script src="https://unpkg.com"></script>
     <script>
-        // Подключение к вашему проекту Supabase
-const supabaseUrl = 'https://' + 'zuduszgscqstdaszvcci.supabase.co';
-const supabaseKey = 'sb_publishable_KwV8pmjTodFZCboARiUMpw_U8hVrHbV';
+        const supabaseUrl = 'https://' + 'zuduszgscqstdaszvcci.supabase.co';
+        const supabaseKey = 'sb_publishable_KwV8pmjTodFZCboARiUMpw_U8hVrHbV';
 
-let supabaseClient = null;
-if (window.supabase) {
-    supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-} else {
-    console.warn('Библиотека Supabase не загрузилась, проверьте интернет или CDN');
-}
+        let supabaseClient = null;
+        if (window.supabase) {
+            supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+        } else {
+            console.warn('Библиотека Supabase не загрузилась, проверьте интернет или CDN');
+        }
 
-// Функция РЕГИСТРАЦИИ
-async function registerUser(email, password, authorName) {
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      data: { display_name: authorName }
-    }
-  });
-
-  if (error) {
-    alert('Ошибка регистрации: ' + error.message);
-  } else {
-    alert('Аккаунт создан! Теперь вы можете войти с любого устройства.');
-  }
-}
-
-// Функция ВХОДА
-async function loginUser(email, password) {
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    alert('Ошибка входа: ' + error.message);
-  } else {
-    console.log('Успешный вход:', data.user);
-    // Вызовите здесь вашу функцию показа личного кабинета / профиля
-  }
-}
         let authMode = 'login';
         let currentUser = localStorage.getItem('writer-current-user') || null;
         let appData = null;
@@ -487,18 +448,19 @@ async function loginUser(email, password) {
         let activeNoteCardId = null;
         let invitedAuthorsIds = [];
         let pendingVerification = { email: '', code: '', purpose: '' };
-const petsCatalog = [
-    { id: 'none', name: 'Без спутника', preview: '', blockImg: '', editorImg: '' },
-    { id: 'cat',  name: 'Кот учёный',   preview: 'cat-block.png',  blockImg: 'cat-block.png',  editorImg: 'cat-editor.gif' },
-    { id: 'dog',  name: 'Верный Полкан',   preview: 'dog-block.png',  blockImg: 'dog-block.png',  editorImg: 'dog-editor.gif' },
-    { id: 'fox',  name: 'Хитрый лисёнок',      preview: 'fox-block.png',  blockImg: 'fox-block.png',  editorImg: 'fox-editor.gif' },
-    { id: 'owl',  name: 'Сова-муза',    preview: 'owl-block.png',  blockImg: 'owl-block.png',  editorImg: 'owl-editor.gif' },
-    { id: 'hare',  name: 'Косой-удалой',   preview: 'hare-block.png',  blockImg: 'hare-block.png',  editorImg: 'hare-editor.gif' },
-    { id: 'hedgehog',  name: 'Ёжик в тумане',   preview: 'hedgehog-block.png',  blockImg: 'hedgehog-block.png',  editorImg: 'hedgehog-editor.gif' },
-    { id: 'toad',  name: 'Жабик',   preview: 'toad-block.png',  blockImg: 'toad-block.png',  editorImg: 'toad-editor.gif' },
-    { id: 'chick',  name: 'Жёлтый одуванчик',   preview: 'chick-block.png',  blockImg: 'chick-block.png',  editorImg: 'chick-editor.gif' }
-    // Вы можете добавлять сюда сколько угодно новых вариантов по аналогии
-];
+
+        const petsCatalog = [
+            { id: 'none', name: 'Без спутника', preview: '', blockImg: '', editorImg: '' },
+            { id: 'cat',  name: 'Кот учёный',   preview: 'cat-block.png',  blockImg: 'cat-block.png',  editorImg: 'cat-editor.gif' },
+            { id: 'dog',  name: 'Верный Полкан',   preview: 'dog-block.png',  blockImg: 'dog-block.png',  editorImg: 'dog-editor.gif' },
+            { id: 'fox',  name: 'Хитрый лисёнок',      preview: 'fox-block.png',  blockImg: 'fox-block.png',  editorImg: 'fox-editor.gif' },
+            { id: 'owl',  name: 'Сова-муза',    preview: 'owl-block.png',  blockImg: 'owl-block.png',  editorImg: 'owl-editor.gif' },
+            { id: 'hare',  name: 'Косой-удалой',   preview: 'hare-block.png',  blockImg: 'hare-block.png',  editorImg: 'hare-editor.gif' },
+            { id: 'hedgehog',  name: 'Ёжик в тумане',   preview: 'hedgehog-block.png',  blockImg: 'hedgehog-block.png',  editorImg: 'hedgehog-editor.gif' },
+            { id: 'toad',  name: 'Жабик',   preview: 'toad-block.png',  blockImg: 'toad-block.png',  editorImg: 'toad-editor.gif' },
+            { id: 'chick',  name: 'Жёлтый одуванчик',   preview: 'chick-block.png',  blockImg: 'chick-block.png',  editorImg: 'chick-editor.gif' }
+        ];
+
         function openTab(tabName, clickedBtn) {
             document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -578,10 +540,10 @@ const petsCatalog = [
         }
 
         async function handleAuth(event) {
-             if (!supabaseClient) {
-        alert('Нет связи с облачной базой. Попробуйте обновить страницу.');
-        return;
-    }
+            if (!supabaseClient) {
+                alert('Нет связи с облачной базой. Попробуйте обновить страницу.');
+                return;
+            }
             event.preventDefault();
             const password = document.getElementById('auth-password').value;
             const errorEl = document.getElementById('auth-error');
@@ -606,7 +568,6 @@ const petsCatalog = [
                     return;
                 }
 
-                // Регистрация в облаке Supabase
                 const { data, error } = await supabaseClient.auth.signUp({
                     email: email,
                     password: password,
@@ -620,7 +581,6 @@ const petsCatalog = [
                     return;
                 }
 
-                // Сохраняем профиль локально для совместимости с интерфейсом
                 const users = getUsersDB();
                 users[userId] = { penName, email };
                 localStorage.setItem('writer-users-db', JSON.stringify(users));
@@ -634,7 +594,6 @@ const petsCatalog = [
                     return;
                 }
 
-                // Вход через облако Supabase
                 const { data, error } = await supabaseClient.auth.signInWithPassword({
                     email: loginInput,
                     password: password
@@ -655,189 +614,7 @@ const petsCatalog = [
 
                 loginSuccess(userId);
             }
-        } // <--- Вот этой скобки у вас не хватало!
-
-            // --- НАСТРОЙКИ ПРОФИЛЯ АВТОРА ---
-function loadProfileSettings() {
-    if (!currentUser) return;
-    const users = getUsersDB();
-    const userObj = users[currentUser] || {};
-
-    document.getElementById('settings-penname').value = userObj.penName || currentUser;
-    document.getElementById('settings-userid').value = currentUser;
-    document.getElementById('settings-email').value = userObj.email || '';
-    document.getElementById('settings-profile-msg').textContent = '';
-
-    updateAvatarDisplay(userObj.avatar || null);
-}
-function openProfileFromHeader() {
-    const settingsBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick')?.includes("'settings'"));
-    openTab('settings', settingsBtn);
-    loadProfileSettings();
-    // Плавно фокусируемся на поле псевдонима
-    document.getElementById('settings-penname')?.focus();
-}
-
-
-function updateAvatarDisplay(avatarDataUrl) {
-    const imgEl = document.getElementById('settings-avatar-preview');
-    const placeholderEl = document.getElementById('settings-avatar-placeholder');
-    const removeBtn = document.getElementById('remove-avatar-btn');
-    const headerBadge = document.getElementById('current-user-name');
-
-    headerBadge.innerHTML = '';
-
-    if (avatarDataUrl) {
-        imgEl.src = avatarDataUrl;
-        imgEl.style.display = 'block';
-        placeholderEl.style.display = 'none';
-        removeBtn.style.display = 'inline-block';
-
-        const miniImg = document.createElement('img');
-        miniImg.src = avatarDataUrl;
-        miniImg.style.cssText = 'width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color);';
-        headerBadge.appendChild(miniImg);
-    } else {
-        imgEl.src = '';
-        imgEl.style.display = 'none';
-        placeholderEl.style.display = 'flex';
-        removeBtn.style.display = 'none';
-
-        const miniIcon = document.createElement('span');
-        miniIcon.style.cssText = 'width: 28px; height: 28px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border-color); display: inline-flex; align-items: center; justify-content: center; font-size: 14px;';
-        miniIcon.textContent = '✍️';
-        headerBadge.appendChild(miniIcon);
-    }
-
-    const nameSpan = document.createElement('span');
-    nameSpan.style.fontWeight = '600';
-    nameSpan.textContent = getUserPenName(currentUser);
-    headerBadge.appendChild(nameSpan);
-}
-
-function handleAvatarUpload(event) {
-    const file = event.target.files.item(0);
-    if (!file || !currentUser) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const size = 200; // Сжимаем аватарку до 200x200 для экономии памяти
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
-            const users = getUsersDB();
-            if (!users[currentUser]) users[currentUser] = {};
-            users[currentUser].avatar = canvas.toDataURL('image/jpeg', 0.85);
-            localStorage.setItem('writer-users-db', JSON.stringify(users));
-
-            updateAvatarDisplay(users[currentUser].avatar);
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-    event.target.value = '';
-}
-
-function removeUserAvatar() {
-    if (!currentUser) return;
-    const users = getUsersDB();
-    if (users[currentUser]) {
-        users[currentUser].avatar = null;
-        localStorage.setItem('writer-users-db', JSON.stringify(users));
-    }
-    updateAvatarDisplay(null);
-}
-
-function saveProfileSettings() {
-    const msgEl = document.getElementById('settings-profile-msg');
-    const newPenName = document.getElementById('settings-penname').value.trim();
-    const newId = document.getElementById('settings-userid').value.trim().toLowerCase();
-    const newEmail = document.getElementById('settings-email').value.trim().toLowerCase();
-
-    if (!newPenName) {
-        msgEl.style.color = 'var(--danger-color, #e53935)';
-        msgEl.textContent = 'Псевдоним не может быть пустым!';
-        return;
-    }
-    if (!/^[a-z0-9_.-]{3,20}$/.test(newId)) {
-        msgEl.style.color = 'var(--danger-color, #e53935)';
-        msgEl.textContent = 'ID должен содержать 3–20 символов (латиница, цифры, _ или -)';
-        return;
-    }
-    if (!newEmail || !newEmail.includes('@')) {
-        msgEl.style.color = 'var(--danger-color, #e53935)';
-        msgEl.textContent = 'Введите корректный Email!';
-        return;
-    }
-
-    const users = getUsersDB();
-
-    // Проверка уникальности нового ID
-    if (newId !== currentUser && users[newId]) {
-        msgEl.style.color = 'var(--danger-color, #e53935)';
-        msgEl.textContent = 'Этот ID уже занят другим пользователем!';
-        return;
-    }
-
-    // Проверка уникальности новой почты
-    const emailOwner = Object.keys(users).find(id => users[id].email?.toLowerCase() === newEmail);
-    if (emailOwner && emailOwner !== currentUser) {
-        msgEl.style.color = 'var(--danger-color, #e53935)';
-        msgEl.textContent = 'Эта почта уже привязана к другому аккаунту!';
-        return;
-    }
-
-    const oldId = currentUser;
-    const userRecord = { ...users[oldId], penName: newPenName, email: newEmail };
-
-    // Если пользователь изменил ID — аккуратно переносим его книги и участие в пространствах
-    if (newId !== oldId) {
-        delete users[oldId];
-        users[newId] = userRecord;
-
-        // 1. Переносим хранилище книг и заметок
-        const oldDataRaw = localStorage.getItem('writer-data-' + oldId);
-        if (oldDataRaw) {
-            localStorage.setItem('writer-data-' + newId, oldDataRaw);
-            localStorage.removeItem('writer-data-' + oldId);
         }
-
-        // 2. Обновляем ID в общих и личных пространствах и сообщениях
-        const spaces = getSharedSpaces();
-        spaces.forEach(sp => {
-            sp.members = sp.members.map(m => m === oldId ? newId : m);
-            if (sp.pendingMembers) {
-                sp.pendingMembers = sp.pendingMembers.map(m => m === oldId ? newId : m);
-            }
-            sp.messages.forEach(m => {
-                if (m.sender === oldId) m.sender = newId;
-            });
-        });
-        saveSharedSpaces(spaces);
-
-        currentUser = newId;
-        localStorage.setItem('writer-current-user', newId);
-    } else {
-        users[oldId] = userRecord;
-    }
-
-    localStorage.setItem('writer-users-db', JSON.stringify(users));
-    updateAvatarDisplay(userRecord.avatar || null);
-    renderSpaces();
-
-    msgEl.style.color = 'var(--success-color, #2e7d32)';
-    msgEl.textContent = '✅ Настройки профиля успешно сохранены!';
-}
-
         function openResetPasswordMode() {
             document.getElementById('auth-form').style.display = 'none';
             document.getElementById('reset-pass-box').style.display = 'block';
@@ -867,25 +644,16 @@ function saveProfileSettings() {
             switchAuthTab('login');
         }
 
-function loginSuccess(userId) {
-    currentUser = userId;
-    localStorage.setItem('writer-current-user', userId);
-    document.getElementById('auth-screen').classList.add('hidden');
-    loadUserData(userId);
-    loadProfileSettings();
+        function loginSuccess(userId) {
+            currentUser = userId;
+            localStorage.setItem('writer-current-user', userId);
+            document.getElementById('auth-screen').classList.add('hidden');
+            loadUserData(userId);
+            loadProfileSettings();
 
-    const savedPet = localStorage.getItem('user-pet-' + userId) || 'cat';
-    applyUserPet(savedPet);
-    renderPetSelector();
-}
-
-        function logoutUser() {
-            currentUser = null;
-            localStorage.removeItem('writer-current-user');
-            document.getElementById('auth-login-id').value = '';
-            document.getElementById('auth-password').value = '';
-            switchAuthTab('login');
-            document.getElementById('auth-screen').classList.remove('hidden');
+            const savedPet = localStorage.getItem('user-pet-' + userId) || 'cat';
+            applyUserPet(savedPet);
+            renderPetSelector();
         }
 
         function getDefaultUserData() {
@@ -921,17 +689,18 @@ function loginSuccess(userId) {
             localStorage.setItem('writer-data-' + currentUser, JSON.stringify(appData));
         }
 
-        function getSharedSpaces() { return JSON.parse(localStorage.getItem('writer-shared-spaces')) || new Array(); }
+        function getSharedSpaces() { return JSON.parse(localStorage.getItem('writer-shared-spaces')) || []; }
         function saveSharedSpaces(spaces) { localStorage.setItem('writer-shared-spaces', JSON.stringify(spaces)); }
 
         function pushNotificationToUser(targetUsername, text, inviteSpaceId = null) {
             if (!targetUsername || targetUsername === currentUser) return;
             const storageKey = 'writer-data-' + targetUsername;
             const userData = JSON.parse(localStorage.getItem(storageKey)) || getDefaultUserData();
-            if (!userData.notifications) userData.notifications = new Array();
+            if (!userData.notifications) userData.notifications = [];
             userData.notifications.unshift({ id: Date.now() + Math.random(), text, unread: true, inviteSpaceId });
             localStorage.setItem(storageKey, JSON.stringify(userData));
         }
+
         function renderNotifications() {
             const container = document.getElementById('notifications-list');
             const badge = document.getElementById('notif-badge');
@@ -989,7 +758,7 @@ function loginSuccess(userId) {
 
         function clearAllNotifications() {
             if (!confirm('Очистить все уведомления?')) return;
-            appData.notifications = new Array();
+            appData.notifications = [];
             saveData();
             renderNotifications();
         }
@@ -999,7 +768,7 @@ function loginSuccess(userId) {
             const space = spaces.find(s => s.id === spaceId);
             const notif = appData.notifications.find(n => n.id === notifId);
             if (space) {
-                space.pendingMembers = (space.pendingMembers || new Array()).filter(m => m !== currentUser);
+                space.pendingMembers = (space.pendingMembers || []).filter(m => m !== currentUser);
                 if (isAccepted && !space.members.includes(currentUser)) {
                     space.members.push(currentUser);
                     pushNotificationToUser(space.members[0], `✅ ${getUserPenName(currentUser)} принял(а) приглашение в «${space.name}»`);
@@ -1081,11 +850,11 @@ function loginSuccess(userId) {
             document.getElementById('new-work-title').focus();
         }
         function closeCreateWorkModal() { document.getElementById('create-work-modal').classList.add('hidden'); }
-function selectNewWorkType(type) {
-    newWorkType = type;
-    document.getElementById('type-btn-book')?.classList.toggle('active', type === 'book');
-    document.getElementById('type-btn-poem')?.classList.toggle('active', type === 'poem');
-}
+        function selectNewWorkType(type) {
+            newWorkType = type;
+            document.getElementById('type-btn-book')?.classList.toggle('active', type === 'book');
+            document.getElementById('type-btn-poem')?.classList.toggle('active', type === 'poem');
+        }
 
         function confirmCreateWork() {
             const title = document.getElementById('new-work-title').value.trim();
@@ -1095,8 +864,8 @@ function selectNewWorkType(type) {
                 type: newWorkType,
                 title,
                 content: '',
-                chapters: newWorkType === 'book' ? [{ id: 'ch' + Date.now(), title: 'Глава 1', content: '' }] : new Array(),
-                versions: newWorkType === 'poem' ? [{ id: 'ver' + Date.now(), title: 'Черновик (' + formatCurrentDateTime() + ')', content: '' }] : new Array(),
+                chapters: newWorkType === 'book' ? [{ id: 'ch' + Date.now(), title: 'Глава 1', content: '' }] : [],
+                versions: newWorkType === 'poem' ? [{ id: 'ver' + Date.now(), title: 'Черновик (' + formatCurrentDateTime() + ')', content: '' }] : [],
                 notes: {}
             };
             appData.works.unshift(newWork);
@@ -1106,7 +875,6 @@ function selectNewWorkType(type) {
             loadWorkIntoEditor(newWork.id);
             openTab('editor', document.querySelectorAll('.tab-btn')[1]);
         }
-
         const noteCategoriesConfig = {
             book: [
                 { key: 'characters', label: '👤 Герои', defaultTitle: 'Новый персонаж', placeholder: 'Возраст, внешность, характер...' },
@@ -1121,10 +889,10 @@ function selectNewWorkType(type) {
             ]
         };
 
-         function ensureWorkNotesStructure(work) {
+        function ensureWorkNotesStructure(work) {
             const categories = noteCategoriesConfig[work.type] || noteCategoriesConfig.book;
             if (!work.notes || typeof work.notes !== 'object') work.notes = {};
-            categories.forEach(cat => { if (!Array.isArray(work.notes[cat.key])) work.notes[cat.key] = new Array(); });
+            categories.forEach(cat => { if (!Array.isArray(work.notes[cat.key])) work.notes[cat.key] = []; });
         }
 
         function selectWork(id) {
@@ -1134,7 +902,7 @@ function selectNewWorkType(type) {
             ensureWorkNotesStructure(work);
             document.getElementById('active-work-label').textContent = (work.type === 'book' ? '📘 Книга: ' : '🪶 Стих: ') + work.title;
             const categories = noteCategoriesConfig[work.type] || noteCategoriesConfig.book;
-            if (!categories.some(c => c.key === activeNoteCategory)) activeNoteCategory = categories.at(0).key;
+            if (!categories.some(c => c.key === activeNoteCategory)) activeNoteCategory = categories[0].key;
             activeNoteCardId = null;
             renderNoteTabs(work);
             renderNoteCardsBar(work);
@@ -1149,18 +917,18 @@ function selectNewWorkType(type) {
             bar.style.gridTemplateColumns = `repeat(${categories.length}, 1fr)`;
 
             categories.forEach(cat => {
-                const items = work.notes[cat.key] || new Array();
+                const items = work.notes[cat.key] || [];
                 const btn = document.createElement('button');
                 btn.className = 'note-cat-btn' + (cat.key === activeNoteCategory ? ' active' : '');
                 const parts = cat.label.split(' ');
                 const iconSpan = document.createElement('span');
                 iconSpan.style.fontSize = '13px';
-                iconSpan.textContent = parts.at(0);
+                iconSpan.textContent = parts[0];
                 const textSpan = document.createElement('span');
                 if (cat.key === 'scenes' && items.length > 0) {
-                    textSpan.textContent = `${parts.at(1)} ${items.filter(c => c.isAdded).length}/${items.length}`;
+                    textSpan.textContent = `${parts[1]} ${items.filter(c => c.isAdded).length}/${items.length}`;
                 } else {
-                    textSpan.textContent = items.length > 0 ? `${parts.at(1)} (${items.length})` : parts.at(1);
+                    textSpan.textContent = items.length > 0 ? `${parts[1]} (${items.length})` : parts[1];
                 }
                 btn.appendChild(iconSpan);
                 btn.appendChild(textSpan);
@@ -1174,7 +942,7 @@ function selectNewWorkType(type) {
             bar.innerHTML = '';
             if (activeNoteCardId) { bar.style.display = 'none'; return; }
             bar.style.display = 'flex';
-            const cards = work.notes[activeNoteCategory] || new Array();
+            const cards = work.notes[activeNoteCategory] || [];
             const isScenes = work.type === 'book' && activeNoteCategory === 'scenes';
 
             cards.forEach(card => {
@@ -1201,7 +969,7 @@ function selectNewWorkType(type) {
                         b.className = 'clear-btn';
                         b.style.fontSize = '11px';
                         b.textContent = '📑 ' + ch.title;
-                        b.onclick = (e) => { e.stopPropagation(); selectedWorkId = work.id; selectedChapterId = ch.id; loadWorkIntoEditor(work.id); openTab('editor', document.querySelectorAll('.tab-btn').at(1)); };
+                        b.onclick = (e) => { e.stopPropagation(); selectedWorkId = work.id; selectedChapterId = ch.id; loadWorkIntoEditor(work.id); openTab('editor', document.querySelectorAll('.tab-btn')[1]); };
                         item.appendChild(b);
                     }
                 } else {
@@ -1217,6 +985,7 @@ function selectNewWorkType(type) {
             addBtn.onclick = addNoteCard;
             bar.appendChild(addBtn);
         }
+
         function closeActiveNoteCard() {
             const work = appData.works.find(w => w.id === selectedWorkId);
             if (!work) return;
@@ -1228,7 +997,7 @@ function selectNewWorkType(type) {
 
         function loadActiveNoteCard(work) {
             const wrapper = document.getElementById('note-editor-wrapper');
-            const card = (work.notes[activeNoteCategory] || new Array()).find(c => c.id === activeNoteCardId);
+            const card = (work.notes[activeNoteCategory] || []).find(c => c.id === activeNoteCardId);
             if (!card) { wrapper.style.display = 'none'; return; }
             wrapper.style.display = 'flex';
             document.getElementById('note-card-title').value = card.title;
@@ -1282,13 +1051,14 @@ function selectNewWorkType(type) {
                 selectedChapterId = card.chapterId;
                 loadWorkIntoEditor(work.id);
                 const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-                openTab('editor', tabBtns.at(1));
+                openTab('editor', tabBtns[1]);
             }
         }
 
         function addNoteCard() {
             const work = appData.works.find(w => w.id === selectedWorkId);
             if (!work) return alert('Выберите произведение слева!');
+            ensureWorkNotesStructure(work);
             ensureWorkNotesStructure(work);
             const title = prompt('Название карточки:');
             if (!title || !title.trim()) return;
@@ -1307,7 +1077,7 @@ function selectNewWorkType(type) {
         }
 
         function handleNoteImageUpload(e) {
-            const file = e.target.files.item(0);
+            const file = e.target.files[0];
             const work = appData.works.find(w => w.id === selectedWorkId);
             const card = work?.notes[activeNoteCategory]?.find(c => c.id === activeNoteCardId);
             if (!file || !card) return;
@@ -1339,14 +1109,14 @@ function selectNewWorkType(type) {
 
         function ensureBookChapters(work) {
             if (work.type === 'book' && (!work.chapters || !work.chapters.length)) {
-                work.chapters = new Array({ id: 'ch' + Date.now(), title: 'Глава 1', content: work.content || '' });
+                work.chapters = [{ id: 'ch' + Date.now(), title: 'Глава 1', content: work.content || '' }];
                 saveData();
             }
         }
 
         function ensurePoemVersions(work) {
             if (work.type === 'poem' && (!work.versions || !work.versions.length)) {
-                work.versions = new Array({ id: 'ver' + Date.now(), title: 'Черновик (' + formatCurrentDateTime() + ')', content: work.content || '' });
+                work.versions = [{ id: 'ver' + Date.now(), title: 'Черновик (' + formatCurrentDateTime() + ')', content: work.content || '' }];
                 saveData();
             }
         }
@@ -1362,7 +1132,7 @@ function selectNewWorkType(type) {
 
             if (isBook) ensureBookChapters(work); else ensurePoemVersions(work);
             const items = isBook ? work.chapters : work.versions;
-            if (!selectedChapterId || !items.some(i => i.id === selectedChapterId)) selectedChapterId = items.at(0).id;
+            if (!selectedChapterId || !items.some(i => i.id === selectedChapterId)) selectedChapterId = items[0].id;
             renderSidebarList(work);
             loadItemIntoEditor(work, selectedChapterId);
         }
@@ -1413,10 +1183,10 @@ function selectNewWorkType(type) {
             if (!confirm('Удалить?')) return;
             if (work.type === 'book') {
                 work.chapters = work.chapters.filter(c => c.id !== selectedChapterId);
-                selectedChapterId = work.chapters.at(0).id;
+                selectedChapterId = work.chapters[0].id;
             } else {
                 work.versions = work.versions.filter(v => v.id !== selectedChapterId);
-                selectedChapterId = work.versions.at(0).id;
+                selectedChapterId = work.versions[0].id;
             }
             saveData(); renderSidebarList(work); loadItemIntoEditor(work, selectedChapterId);
         }
@@ -1455,19 +1225,18 @@ function selectNewWorkType(type) {
                 pageEl.textContent = `📄 Страниц: ${curPages}`;
             }
         }
-
-function createSpace(type) {
-    creatingSpaceType = type; invitedAuthorsIds = new Array();
-    const modalTitle = document.getElementById('create-modal-title');
-    if (modalTitle) {
-        modalTitle.textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
-    }
-    document.getElementById('new-space-name').value = '';
-    document.getElementById('search-author-id-input').value = '';
-    document.getElementById('create-space-error').textContent = '';
-    renderSelectedAuthorsList();
-    document.getElementById('create-space-modal').classList.remove('hidden');
-}
+        function createSpace(type) {
+            creatingSpaceType = type; invitedAuthorsIds = [];
+            const modalTitle = document.getElementById('create-modal-title');
+            if (modalTitle) {
+                modalTitle.textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
+            }
+            document.getElementById('new-space-name').value = '';
+            document.getElementById('search-author-id-input').value = '';
+            document.getElementById('create-space-error').textContent = '';
+            renderSelectedAuthorsList();
+            document.getElementById('create-space-modal').classList.remove('hidden');
+        }
 
         function closeCreateModal() { document.getElementById('create-space-modal').classList.add('hidden'); }
 
@@ -1498,317 +1267,313 @@ function createSpace(type) {
             const name = document.getElementById('new-space-name').value.trim();
             if (!name) { document.getElementById('create-space-error').textContent = 'Введите название!'; return; }
             const spaces = getSharedSpaces();
-            const ns = { id: 'sp' + Date.now(), type: creatingSpaceType, name, members: new Array(currentUser), pendingMembers: Array.from(invitedAuthorsIds), messages: new Array() };
+            const ns = { id: 'sp' + Date.now(), type: creatingSpaceType, name, members: [currentUser], pendingMembers: Array.from(invitedAuthorsIds), messages: [] };
             spaces.push(ns); saveSharedSpaces(spaces);
             invitedAuthorsIds.forEach(u => pushNotificationToUser(u, `📩 ${getUserPenName(currentUser)} (@${currentUser}) приглашает вас в «${name}»`, ns.id));
             closeCreateModal(); renderSpaces();
         }
-function closeModal() {
-    activeModalSpace = null;
-    document.getElementById('space-members-panel').style.display = 'none';
-    document.getElementById('space-modal').classList.add('hidden');
-}
 
-function deleteSpace(event, spaceId) {
-    event.stopPropagation();
-    if (!confirm('Удалить это пространство?')) return;
-    const spaces = getSharedSpaces().filter(s => s.id !== spaceId);
-    saveSharedSpaces(spaces);
-    renderSpaces();
-}
-
-function renderSpaces() {
-    const g = document.getElementById('group-spaces-list');
-    const d = document.getElementById('direct-spaces-list');
-    g.innerHTML = ''; d.innerHTML = '';
-
-    getSharedSpaces().filter(s => s.members.includes(currentUser)).forEach(sp => {
-        const card = document.createElement('div');
-        card.className = 'space-card';
-
-        const topRow = document.createElement('div');
-        topRow.className = 'space-card-top';
-        topRow.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 6px;';
-
-        const titleEl = document.createElement('strong');
-        titleEl.textContent = sp.name;
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'delete-work-btn';
-        delBtn.title = 'Удалить пространство';
-        delBtn.textContent = '🗑️';
-        delBtn.onclick = (e) => deleteSpace(e, sp.id);
-
-        topRow.appendChild(titleEl);
-        topRow.appendChild(delBtn);
-
-        const membersEl = document.createElement('div');
-        membersEl.style.cssText = 'font-size: 12px; color: var(--text-muted); margin-top: 4px;';
-        membersEl.textContent = 'Участники: ' + sp.members.map(id => getDisplayAuthorName(id)).join(', ');
-
-        card.appendChild(topRow);
-        card.appendChild(membersEl);
-        card.onclick = () => {
-            activeModalSpace = sp.id;
-            document.getElementById('modal-space-title').textContent = sp.name;
+        function closeModal() {
+            activeModalSpace = null;
             document.getElementById('space-members-panel').style.display = 'none';
+            document.getElementById('space-modal').classList.add('hidden');
+        }
+
+        function deleteSpace(event, spaceId) {
+            event.stopPropagation();
+            if (!confirm('Удалить это пространство?')) return;
+            const spaces = getSharedSpaces().filter(s => s.id !== spaceId);
+            saveSharedSpaces(spaces);
+            renderSpaces();
+        }
+
+        function renderSpaces() {
+            const g = document.getElementById('group-spaces-list');
+            const d = document.getElementById('direct-spaces-list');
+            g.innerHTML = ''; d.innerHTML = '';
+
+            getSharedSpaces().filter(s => s.members.includes(currentUser)).forEach(sp => {
+                const card = document.createElement('div');
+                card.className = 'space-card';
+
+                const topRow = document.createElement('div');
+                topRow.className = 'space-card-top';
+                topRow.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 6px;';
+
+                const titleEl = document.createElement('strong');
+                titleEl.textContent = sp.name;
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'delete-work-btn';
+                delBtn.title = 'Удалить пространство';
+                delBtn.textContent = '🗑️';
+                delBtn.onclick = (e) => deleteSpace(e, sp.id);
+
+                topRow.appendChild(titleEl);
+                topRow.appendChild(delBtn);
+
+                const membersEl = document.createElement('div');
+                membersEl.style.cssText = 'font-size: 12px; color: var(--text-muted); margin-top: 4px;';
+                membersEl.textContent = 'Участники: ' + sp.members.map(id => getDisplayAuthorName(id)).join(', ');
+
+                card.appendChild(topRow);
+                card.appendChild(membersEl);
+                card.onclick = () => {
+                    activeModalSpace = sp.id;
+                    document.getElementById('modal-space-title').textContent = sp.name;
+                    document.getElementById('space-members-panel').style.display = 'none';
+                    renderModalMessages(sp);
+                    document.getElementById('space-modal').classList.remove('hidden');
+                };
+                (sp.type === 'group' ? g : d).appendChild(card);
+            });
+        }
+
+        function deleteModalMessage(msgIndex) {
+            if (!activeModalSpace) return;
+            if (!confirm('Удалить это сообщение?')) return;
+
+            const spaces = getSharedSpaces();
+            const sp = spaces.find(s => s.id === activeModalSpace);
+            if (!sp) return;
+
+            sp.messages.splice(msgIndex, 1);
+            saveSharedSpaces(spaces);
             renderModalMessages(sp);
-            document.getElementById('space-modal').classList.remove('hidden');
-        };
-        (sp.type === 'group' ? g : d).appendChild(card);
-    });
+        }
+
+        function renderModalMessages(sp) {
+            const c = document.getElementById('modal-messages');
+            if (!c) return;
+            c.innerHTML = '';
+
+            const isSpaceCreator = sp.members[0] === currentUser;
+
+            sp.messages.forEach((m, index) => {
+                const div = document.createElement('div');
+                div.className = 'chat-msg' + (m.sender === currentUser ? ' mine' : '');
+
+                const headerRow = document.createElement('div');
+                headerRow.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border-color);';
+
+                const authorSide = document.createElement('div');
+                authorSide.style.cssText = 'display: flex; align-items: center; gap: 8px;';
+
+                const authorName = getDisplayAuthorName(m.sender);
+                const avatarUrl = getDisplayAuthorAvatar(m.sender);
+
+                if (avatarUrl) {
+                    const img = document.createElement('img');
+                    img.src = avatarUrl;
+                    img.alt = authorName;
+                    img.style.cssText = 'width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;';
+                    authorSide.appendChild(img);
+                } else {
+                    const avatarFallback = document.createElement('div');
+                    avatarFallback.style.cssText = 'width: 26px; height: 26px; border-radius: 50%; background: var(--accent-color, #4a90e2); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0;';
+                    avatarFallback.textContent = (authorName.charAt(0) || '✍️').toUpperCase();
+                    authorSide.appendChild(avatarFallback);
+                }
+
+                const nameStrong = document.createElement('strong');
+                nameStrong.style.fontSize = '13px';
+                nameStrong.textContent = authorName;
+                authorSide.appendChild(nameStrong);
+                headerRow.appendChild(authorSide);
+
+                if (m.sender === currentUser || isSpaceCreator) {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'notif-close-btn';
+                    delBtn.title = 'Удалить сообщение';
+                    delBtn.textContent = '✕';
+                    delBtn.style.cssText = 'font-size: 11px; opacity: 0.7; padding: 0 4px;';
+                    delBtn.onclick = () => deleteModalMessage(index);
+                    headerRow.appendChild(delBtn);
+                }
+
+                div.appendChild(headerRow);
+
+                if (m.fragment) {
+                    const quoteBox = document.createElement('div');
+                    quoteBox.style.cssText = 'margin: 4px 0 6px; padding: 8px 10px; background: rgba(0, 0, 0, 0.05); border-left: 3px solid var(--accent-color, #4a90e2); border-radius: 6px;';
+
+                    const bookHeader = document.createElement('div');
+                    bookHeader.style.cssText = 'font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;';
+                    bookHeader.textContent = (m.fragment.workType === 'book' ? '📘 ' : '🪶 ') + m.fragment.workTitle;
+
+                    const excerptText = document.createElement('div');
+                    excerptText.style.cssText = 'font-size: 13px; white-space: pre-wrap; font-style: italic;';
+                    excerptText.textContent = m.fragment.excerpt;
+
+                    quoteBox.appendChild(bookHeader);
+                    quoteBox.appendChild(excerptText);
+                    div.appendChild(quoteBox);
+                }
+
+                if (m.text) {
+                    const bodyP = document.createElement('p');
+                    bodyP.style.cssText = 'margin: 2px 0 0; font-size: 14px; line-height: 1.4; white-space: pre-wrap;';
+                    bodyP.textContent = m.text;
+                    div.appendChild(bodyP);
+                }
+
+                c.appendChild(div);
+});
+c.scrollTop = c.scrollHeight;
 }
-
-function deleteModalMessage(msgIndex) {
-    if (!activeModalSpace) return;
-    if (!confirm('Удалить это сообщение?')) return;
-
-    const spaces = getSharedSpaces();
-    const sp = spaces.find(s => s.id === activeModalSpace);
-    if (!sp) return;
-
-    sp.messages.splice(msgIndex, 1);
-    saveSharedSpaces(spaces);
-    renderModalMessages(sp);
-}
-
-function renderModalMessages(sp) {
-    const c = document.getElementById('modal-messages');
-    if (!c) return;
-    c.innerHTML = '';
-
-    const isSpaceCreator = sp.members.at(0) === currentUser;
-
-    sp.messages.forEach((m, index) => {
-        const div = document.createElement('div');
-        div.className = 'chat-msg' + (m.sender === currentUser ? ' mine' : '');
-
-        const headerRow = document.createElement('div');
-        headerRow.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border-color);';
-
-        const authorSide = document.createElement('div');
-        authorSide.style.cssText = 'display: flex; align-items: center; gap: 8px;';
-
-        const authorName = getDisplayAuthorName(m.sender);
-        const avatarUrl = getDisplayAuthorAvatar(m.sender);
-
-        if (avatarUrl) {
-            const img = document.createElement('img');
-            img.src = avatarUrl;
-            img.alt = authorName;
-            img.style.cssText = 'width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;';
-            authorSide.appendChild(img);
-        } else {
-            const avatarFallback = document.createElement('div');
-            avatarFallback.style.cssText = 'width: 26px; height: 26px; border-radius: 50%; background: var(--accent-color, #4a90e2); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0;';
-            avatarFallback.textContent = (authorName.charAt(0) || '✍️').toUpperCase();
-            authorSide.appendChild(avatarFallback);
-        }
-
-        const nameStrong = document.createElement('strong');
-        nameStrong.style.fontSize = '13px';
-        nameStrong.textContent = authorName;
-        authorSide.appendChild(nameStrong);
-        headerRow.appendChild(authorSide);
-
-        if (m.sender === currentUser || isSpaceCreator) {
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'notif-close-btn';
-            delBtn.title = 'Удалить сообщение';
-            delBtn.textContent = '✕';
-            delBtn.style.cssText = 'font-size: 11px; opacity: 0.7; padding: 0 4px;';
-            delBtn.onclick = () => deleteModalMessage(index);
-            headerRow.appendChild(delBtn);
-        }
-
-        div.appendChild(headerRow);
-
-        if (m.fragment) {
-            const quoteBox = document.createElement('div');
-            quoteBox.style.cssText = 'margin: 4px 0 6px; padding: 8px 10px; background: rgba(0, 0, 0, 0.05); border-left: 3px solid var(--accent-color, #4a90e2); border-radius: 6px;';
-
-            const bookHeader = document.createElement('div');
-            bookHeader.style.cssText = 'font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;';
-            bookHeader.textContent = (m.fragment.workType === 'book' ? '📘 ' : '🪶 ') + m.fragment.workTitle;
-
-            const excerptText = document.createElement('div');
-            excerptText.style.cssText = 'font-size: 13px; white-space: pre-wrap; font-style: italic;';
-            excerptText.textContent = m.fragment.excerpt;
-
-            quoteBox.appendChild(bookHeader);
-            quoteBox.appendChild(excerptText);
-            div.appendChild(quoteBox);
-        }
-
-        if (m.text) {
-            const bodyP = document.createElement('p');
-            bodyP.style.cssText = 'margin: 2px 0 0; font-size: 14px; line-height: 1.4; white-space: pre-wrap;';
-            bodyP.textContent = m.text;
-            div.appendChild(bodyP);
-        }
-
-        c.appendChild(div);
-    });
-    c.scrollTop = c.scrollHeight;
-}
-
         let editingContactId = null;
 
-// Получить имя автора (сначала проверяем личное имя в контактах, затем его основной псевдоним)
-function getDisplayAuthorName(userId) {
-    if (userId === currentUser) return getUserPenName(userId);
-    const customName = appData?.contacts?.[userId]?.customName;
-    if (customName && customName.trim()) return customName.trim();
-    return getUserPenName(userId);
-}
-
-// Получить аватарку автора (сначала личную из контактов, затем его основную)
-function getDisplayAuthorAvatar(userId) {
-    if (userId !== currentUser && appData?.contacts?.[userId]?.customAvatar) {
-        return appData.contacts[userId].customAvatar;
-    }
-    const users = getUsersDB();
-    return users[userId]?.avatar || null;
-}
-
-function toggleSpaceMembersPanel() {
-    const panel = document.getElementById('space-members-panel');
-    if (panel.style.display === 'none') {
-        panel.style.display = 'block';
-        renderSpaceMembersPanel();
-    } else {
-        panel.style.display = 'none';
-    }
-}
-
-function renderSpaceMembersPanel() {
-    const list = document.getElementById('space-members-custom-list');
-    list.innerHTML = '';
-    const space = getSharedSpaces().find(s => s.id === activeModalSpace);
-    if (!space) return;
-
-    if (!appData.contacts) appData.contacts = {};
-
-    // Показываем всех участников (включая тех, кто ещё не принял приглашение)
-    const allParticipants = Array.from(new Set([...space.members, ...(space.pendingMembers || new Array())]));
-
-    allParticipants.forEach(memberId => {
-        if (memberId === currentUser) return; // Себя настраиваем в общих Настройках
-
-        const row = document.createElement('div');
-        row.style.cssText = 'display: flex; align-items: center; gap: 8px; background: var(--bg-primary); padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-color);';
-
-        const avatarUrl = getDisplayAuthorAvatar(memberId);
-        if (avatarUrl) {
-            const img = document.createElement('img');
-            img.src = avatarUrl;
-            img.style.cssText = 'width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0;';
-            row.appendChild(img);
-        } else {
-            const ph = document.createElement('div');
-            ph.style.cssText = 'width: 32px; height: 32px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;';
-            ph.textContent = '✍️';
-            row.appendChild(ph);
+        function getDisplayAuthorName(userId) {
+            if (userId === currentUser) return getUserPenName(userId);
+            const customName = appData?.contacts?.[userId]?.customName;
+            if (customName && customName.trim()) return customName.trim();
+            return getUserPenName(userId);
         }
 
-        const infoCol = document.createElement('div');
-        infoCol.style.cssText = 'flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0;';
+        function getDisplayAuthorAvatar(userId) {
+            if (userId !== currentUser && appData?.contacts?.[userId]?.customAvatar) {
+                return appData.contacts[userId].customAvatar;
+            }
+            const users = getUsersDB();
+            return users[userId]?.avatar || null;
+        }
 
-        const nameInput = document.createElement('input');
-        nameInput.type = 'text';
-        nameInput.className = 'auth-input';
-        nameInput.style.cssText = 'margin: 0; padding: 4px 6px; font-size: 12px;';
-        nameInput.placeholder = `Имя (${getUserPenName(memberId)})`;
-        nameInput.value = appData.contacts[memberId]?.customName || '';
-        nameInput.onchange = () => {
-            if (!appData.contacts[memberId]) appData.contacts[memberId] = {};
-            appData.contacts[memberId].customName = nameInput.value.trim();
-            saveData();
-            renderSpaces();
-            renderModalMessages(space);
-        };
-
-        const subHint = document.createElement('span');
-        subHint.style.cssText = 'font-size: 10px; color: var(--text-muted);';
-        subHint.textContent = `Оригинал: ${getUserPenName(memberId)} (@${memberId})`;
-
-        infoCol.appendChild(nameInput);
-        infoCol.appendChild(subHint);
-        row.appendChild(infoCol);
-
-        const photoBtn = document.createElement('button');
-        photoBtn.type = 'button';
-        photoBtn.className = 'small-btn';
-        photoBtn.title = 'Задать свою аватарку для этого автора';
-        photoBtn.textContent = '📷';
-        photoBtn.onclick = () => {
-            editingContactId = memberId;
-            document.getElementById('contact-avatar-input').click();
-        };
-        row.appendChild(photoBtn);
-
-        if (appData.contacts[memberId]?.customAvatar) {
-            const resetPhotoBtn = document.createElement('button');
-            resetPhotoBtn.type = 'button';
-            resetPhotoBtn.className = 'notif-close-btn';
-            resetPhotoBtn.title = 'Вернуть исходную аватарку';
-            resetPhotoBtn.textContent = '✕';
-            resetPhotoBtn.onclick = () => {
-                appData.contacts[memberId].customAvatar = null;
-                saveData();
+        function toggleSpaceMembersPanel() {
+            const panel = document.getElementById('space-members-panel');
+            if (panel.style.display === 'none') {
+                panel.style.display = 'block';
                 renderSpaceMembersPanel();
-                renderModalMessages(space);
-            };
-            row.appendChild(resetPhotoBtn);
+            } else {
+                panel.style.display = 'none';
+            }
         }
 
-        list.appendChild(row);
-    });
-
-    if (list.children.length === 0) {
-        const empty = document.createElement('div');
-        empty.style.cssText = 'font-size: 12px; color: var(--text-muted);';
-        empty.textContent = 'В этом пространстве пока нет других участников';
-        list.appendChild(empty);
-    }
-}
-
-function handleContactAvatarUpload(event) {
-    const file = event.target.files.item(0);
-    if (!file || !editingContactId) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const size = 150;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        function renderSpaceMembersPanel() {
+            const list = document.getElementById('space-members-custom-list');
+            list.innerHTML = '';
+            const space = getSharedSpaces().find(s => s.id === activeModalSpace);
+            if (!space) return;
 
             if (!appData.contacts) appData.contacts = {};
-            if (!appData.contacts[editingContactId]) appData.contacts[editingContactId] = {};
-            appData.contacts[editingContactId].customAvatar = canvas.toDataURL('image/jpeg', 0.85);
-            saveData();
 
-            renderSpaceMembersPanel();
-            const space = getSharedSpaces().find(s => s.id === activeModalSpace);
-            if (space) renderModalMessages(space);
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-    event.target.value = '';
-}
+            const allParticipants = Array.from(new Set([...space.members, ...(space.pendingMembers || [])]));
 
+            allParticipants.forEach(memberId => {
+                if (memberId === currentUser) return;
+
+                const row = document.createElement('div');
+                row.style.cssText = 'display: flex; align-items: center; gap: 8px; background: var(--bg-primary); padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-color);';
+
+                const avatarUrl = getDisplayAuthorAvatar(memberId);
+                if (avatarUrl) {
+                    const img = document.createElement('img');
+                    img.src = avatarUrl;
+                    img.style.cssText = 'width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0;';
+                    row.appendChild(img);
+                } else {
+                    const ph = document.createElement('div');
+                    ph.style.cssText = 'width: 32px; height: 32px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;';
+                    ph.textContent = '✍️';
+                    row.appendChild(ph);
+                }
+
+                const infoCol = document.createElement('div');
+                infoCol.style.cssText = 'flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0;';
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.className = 'auth-input';
+                nameInput.style.cssText = 'margin: 0; padding: 4px 6px; font-size: 12px;';
+                nameInput.placeholder = `Имя (${getUserPenName(memberId)})`;
+                nameInput.value = appData.contacts[memberId]?.customName || '';
+                nameInput.onchange = () => {
+                    if (!appData.contacts[memberId]) appData.contacts[memberId] = {};
+                    appData.contacts[memberId].customName = nameInput.value.trim();
+                    saveData();
+                    renderSpaces();
+                    renderModalMessages(space);
+                };
+
+                const subHint = document.createElement('span');
+                subHint.style.cssText = 'font-size: 10px; color: var(--text-muted);';
+                subHint.textContent = `Оригинал: ${getUserPenName(memberId)} (@${memberId})`;
+
+                infoCol.appendChild(nameInput);
+                infoCol.appendChild(subHint);
+                row.appendChild(infoCol);
+
+                const photoBtn = document.createElement('button');
+                photoBtn.type = 'button';
+                photoBtn.className = 'small-btn';
+                photoBtn.title = 'Задать свою аватарку для этого автора';
+                photoBtn.textContent = '📷';
+                photoBtn.onclick = () => {
+                    editingContactId = memberId;
+                    document.getElementById('contact-avatar-input').click();
+                };
+                row.appendChild(photoBtn);
+
+                if (appData.contacts[memberId]?.customAvatar) {
+                    const resetPhotoBtn = document.createElement('button');
+                    resetPhotoBtn.type = 'button';
+                    resetPhotoBtn.className = 'notif-close-btn';
+                    resetPhotoBtn.title = 'Вернуть исходную аватарку';
+                    resetPhotoBtn.textContent = '✕';
+                    resetPhotoBtn.onclick = () => {
+                        appData.contacts[memberId].customAvatar = null;
+                        saveData();
+                        renderSpaceMembersPanel();
+                        renderModalMessages(space);
+                    };
+                    row.appendChild(resetPhotoBtn);
+                }
+
+                list.appendChild(row);
+            });
+
+            if (list.children.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'font-size: 12px; color: var(--text-muted);';
+                empty.textContent = 'В этом пространстве пока нет других участников';
+                list.appendChild(empty);
+            }
+        }
+
+        function handleContactAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file || !editingContactId) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const size = 150;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+                    if (!appData.contacts) appData.contacts = {};
+                    if (!appData.contacts[editingContactId]) appData.contacts[editingContactId] = {};
+                    appData.contacts[editingContactId].customAvatar = canvas.toDataURL('image/jpeg', 0.85);
+                    saveData();
+
+                    renderSpaceMembersPanel();
+                    const space = getSharedSpaces().find(s => s.id === activeModalSpace);
+                    if (space) renderModalMessages(space);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
 
         function sendModalMessage() {
             const inp = document.getElementById('modal-input');
@@ -1819,653 +1584,520 @@ function handleContactAvatarUpload(event) {
             if (sp) { sp.messages.push({ sender: currentUser, text: txt }); saveSharedSpaces(spaces); inp.value = ''; renderModalMessages(sp); }
         }
 
-let pendingFragmentText = '';
+        let pendingFragmentText = '';
 
-// Отслеживаем выделение текста в редакторе и меняем надпись на кнопке
-const editorTextarea = document.getElementById('editor-content');
-['select', 'keyup', 'mouseup'].forEach(evt => {
-    editorTextarea.addEventListener(evt, updateShareButtonState);
-});
+        function updateShareButtonState() {
+            const btn = document.getElementById('share-editor-btn');
+            const area = document.getElementById('editor-content');
+            if (!btn || !area) return;
 
-function updateShareButtonState() {
-    const btn = document.getElementById('share-editor-btn');
-    if (!btn) return;
-    const start = editorTextarea.selectionStart;
-    const end = editorTextarea.selectionEnd;
-    const selectedLen = end - start;
+            const selectedLen = area.selectionEnd - area.selectionStart;
+            btn.textContent = selectedLen > 0
+                ? `📤 Отправить выделенное (${selectedLen} симв.)`
+                : '📤 Поделиться фрагментом';
+        }
 
-    if (selectedLen > 0) {
-        btn.textContent = `📤 Отправить выделенное (${selectedLen} симв.)`;
-    } else {
-        btn.textContent = '📤 Поделиться фрагментом';
-    }
-}
-
-function updateShareButtonState() {
-    const btn = document.getElementById('share-editor-btn');
-    const area = document.getElementById('editor-content');
-    if (!btn || !area) return;
-
-    const selectedLen = area.selectionEnd - area.selectionStart;
-    btn.textContent = selectedLen > 0
-        ? `📤 Отправить выделенное (${selectedLen} симв.)`
-        : '📤 Поделиться фрагментом';
-}
-
-// Безопасная привязка событий выделения после загрузки DOM
-document.addEventListener('DOMContentLoaded', () => {
-    const area = document.getElementById('editor-content');
-    if (area) {
-        ['select', 'keyup', 'mouseup'].forEach(evt => {
-            area.addEventListener(evt, updateShareButtonState);
+        document.addEventListener('DOMContentLoaded', () => {
+            const area = document.getElementById('editor-content');
+            if (area) {
+                ['select', 'keyup', 'mouseup'].forEach(evt => {
+                    area.addEventListener(evt, updateShareButtonState);
+                });
+            }
         });
-    }
-});
 
-function openShareModal() {
-    const work = appData?.works?.find(w => w.id === selectedWorkId);
-    if (!work) {
-        alert('Сначала выберите книгу или стих!');
-        return;
-    }
+        function openShareModal() {
+            const work = appData?.works?.find(w => w.id === selectedWorkId);
+            if (!work) {
+                alert('Сначала выберите книгу или стих!');
+                return;
+            }
 
-    const mySpaces = getSharedSpaces().filter(s => s.members.includes(currentUser));
-    if (mySpaces.length === 0) {
-        alert('У вас пока нет ни одного общего или личного пространства. Создайте его на вкладке «Обзор»!');
-        return;
-    }
+            const mySpaces = getSharedSpaces().filter(s => s.members.includes(currentUser));
+            if (mySpaces.length === 0) {
+                alert('У вас пока нет ни одного общего или личного пространства. Создайте его на вкладке «Обзор»!');
+                return;
+            }
 
-    const area = document.getElementById('editor-content');
-    const selectedText = area.value.substring(area.selectionStart, area.selectionEnd).trim();
-    const fullText = area.value.trim();
+            const area = document.getElementById('editor-content');
+            const selectedText = area.value.substring(area.selectionStart, area.selectionEnd).trim();
+            const fullText = area.value.trim();
 
-    if (selectedText) {
-        pendingFragmentText = selectedText;
-    } else if (fullText) {
-        pendingFragmentText = fullText;
-    } else {
-        alert('В редакторе пока пусто — напишите или выделите фрагмент текста!');
-        return;
-    }
+            if (selectedText) {
+                pendingFragmentText = selectedText;
+            } else if (fullText) {
+                pendingFragmentText = fullText;
+            } else {
+                alert('В редакторе пока пусто — напишите или выделите фрагмент текста!');
+                return;
+            }
 
-    const modal = document.getElementById('share-fragment-modal');
-    if (!modal) {
-        alert('Ошибка: в HTML не найден блок <div id="share-fragment-modal">!');
-        return;
-    }
-
-    const select = document.getElementById('share-target-space');
-    select.innerHTML = '';
-    mySpaces.forEach(sp => {
-        const opt = document.createElement('option');
-        opt.value = sp.id;
-        opt.textContent = (sp.type === 'group' ? '🌐 Общее: ' : '💬 Личное: ') + sp.name;
-        select.appendChild(opt);
-    });
-
-    document.getElementById('share-fragment-preview').textContent = pendingFragmentText;
-    document.getElementById('share-fragment-comment').value = '';
-    document.getElementById('share-fragment-error').textContent = '';
-    modal.classList.remove('hidden');
-}
-
-function closeShareFragmentModal() {
-    pendingFragmentText = '';
-    document.getElementById('share-fragment-modal').classList.add('hidden');
-}
-
-function confirmShareFragment() {
-    const spaceId = document.getElementById('share-target-space').value;
-    const comment = document.getElementById('share-fragment-comment').value.trim();
-    const work = appData.works.find(w => w.id === selectedWorkId);
-
-    if (!spaceId || !pendingFragmentText || !work) return;
-
-    const allSpaces = getSharedSpaces();
-    const targetSpace = allSpaces.find(s => s.id === spaceId);
-    if (!targetSpace) return;
-
-    // Узнаём название текущей главы или версии
-    let subTitle = '';
-    if (work.type === 'book') {
-        const ch = work.chapters?.find(c => c.id === selectedChapterId);
-        if (ch) subTitle = ` (${ch.title})`;
-    }
-
-    targetSpace.messages.push({
-        sender: currentUser,
-        text: comment,
-        fragment: {
-            workTitle: work.title + subTitle,
-            workType: work.type,
-            excerpt: pendingFragmentText
+            const modal = document.getElementById('share-fragment-modal');
+            const select = document.getElementById('share-target-space');
+            select.innerHTML = '';
+            mySpaces.forEach(sp => {
+                const opt = document.createElement('option');
+                opt.value = sp.id;
+                opt.textContent = (sp.type === 'group' ? '🌐 Общее: ' : '💬 Личное: ') + sp.name;
+                select.appendChild(opt);
+            });
+                        document.getElementById('share-fragment-preview').textContent = pendingFragmentText;
+            document.getElementById('share-fragment-comment').value = '';
+            document.getElementById('share-fragment-error').textContent = '';
+            modal.classList.remove('hidden');
         }
-    });
 
-    saveSharedSpaces(allSpaces);
-
-    const myName = getDisplayAuthorName(currentUser);
-    targetSpace.members.forEach(m => {
-        if (m !== currentUser) {
-            pushNotificationToUser(m, `📖 ${myName} поделился(ась) отрывком из «${work.title}» в «${targetSpace.name}»`);
+        function closeShareFragmentModal() {
+            pendingFragmentText = '';
+            document.getElementById('share-fragment-modal').classList.add('hidden');
         }
-    });
 
-    closeShareFragmentModal();
-    updateShareButtonState();
-    alert(`✅ Фрагмент отправлен в пространство «${targetSpace.name}»!`);
-}
+        function confirmShareFragment() {
+            const spaceId = document.getElementById('share-target-space').value;
+            const comment = document.getElementById('share-fragment-comment').value.trim();
+            const work = appData.works.find(w => w.id === selectedWorkId);
 
-        // --- НАСТРОЙКИ ПРОФИЛЯ АВТОРА ---
-function openProfileFromHeader() {
-    const settingsBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick')?.includes("'settings'"));
-    openTab('settings', settingsBtn);
-    loadProfileSettings();
-    document.getElementById('settings-penname')?.focus();
-}
+            if (!spaceId || !pendingFragmentText || !work) return;
 
-function loadProfileSettings() {
-    if (!currentUser) return;
-    const users = getUsersDB();
-    const userObj = users[currentUser] || {};
+            const allSpaces = getSharedSpaces();
+            const targetSpace = allSpaces.find(s => s.id === spaceId);
+            if (!targetSpace) return;
 
-    document.getElementById('settings-penname').value = userObj.penName || currentUser;
-    document.getElementById('settings-userid').value = currentUser;
-    document.getElementById('settings-email').value = userObj.email || '';
-    document.getElementById('settings-profile-msg').textContent = '';
+            let subTitle = '';
+            if (work.type === 'book') {
+                const ch = work.chapters?.find(c => c.id === selectedChapterId);
+                if (ch) subTitle = ` (${ch.title})`;
+            }
 
-    updateAvatarDisplay(userObj.avatar || null);
-}
+            targetSpace.messages.push({
+                sender: currentUser,
+                text: comment,
+                fragment: {
+                    workTitle: work.title + subTitle,
+                    workType: work.type,
+                    excerpt: pendingFragmentText
+                }
+            });
 
-function updateAvatarDisplay(avatarDataUrl) {
-    const imgEl = document.getElementById('settings-avatar-preview');
-    const placeholderEl = document.getElementById('settings-avatar-placeholder');
-    const removeBtn = document.getElementById('remove-avatar-btn');
-    const headerBadge = document.getElementById('current-user-name');
+            saveSharedSpaces(allSpaces);
 
-    headerBadge.innerHTML = '';
+            const myName = getDisplayAuthorName(currentUser);
+            targetSpace.members.forEach(m => {
+                if (m !== currentUser) {
+                    pushNotificationToUser(m, `📖 ${myName} поделился(ась) отрывком из «${work.title}» в «${targetSpace.name}»`);
+                }
+            });
 
-    if (avatarDataUrl) {
-        imgEl.src = avatarDataUrl;
-        imgEl.style.display = 'block';
-        placeholderEl.style.display = 'none';
-        removeBtn.style.display = 'inline-block';
+            closeShareFragmentModal();
+            updateShareButtonState();
+            alert(`✅ Фрагмент отправлен в пространство «${targetSpace.name}»!`);
+        }
 
-        const miniImg = document.createElement('img');
-        miniImg.src = avatarDataUrl;
-        miniImg.style.cssText = 'width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color);';
-        headerBadge.appendChild(miniImg);
-    } else {
-        imgEl.src = '';
-        imgEl.style.display = 'none';
-        placeholderEl.style.display = 'flex';
-        removeBtn.style.display = 'none';
+        function openProfileFromHeader() {
+            const settingsBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick')?.includes("'settings'"));
+            openTab('settings', settingsBtn);
+            loadProfileSettings();
+            document.getElementById('settings-penname')?.focus();
+        }
 
-        const miniIcon = document.createElement('span');
-        miniIcon.style.cssText = 'width: 28px; height: 28px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border-color); display: inline-flex; align-items: center; justify-content: center; font-size: 14px;';
-        miniIcon.textContent = '✍️';
-        headerBadge.appendChild(miniIcon);
-    }
+        function loadProfileSettings() {
+            if (!currentUser) return;
+            const users = getUsersDB();
+            const userObj = users[currentUser] || {};
 
-    const nameSpan = document.createElement('span');
-    nameSpan.style.fontWeight = '600';
-    nameSpan.textContent = getUserPenName(currentUser);
-    headerBadge.appendChild(nameSpan);
-}
+            document.getElementById('settings-penname').value = userObj.penName || currentUser;
+            document.getElementById('settings-userid').value = currentUser;
+            document.getElementById('settings-email').value = userObj.email || '';
+            document.getElementById('settings-profile-msg').textContent = '';
 
-function handleAvatarUpload(event) {
-    const file = event.target.files.item(0);
-    if (!file || !currentUser) return;
+            updateAvatarDisplay(userObj.avatar || null);
+        }
 
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const size = 200;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
+        function updateAvatarDisplay(avatarDataUrl) {
+            const imgEl = document.getElementById('settings-avatar-preview');
+            const placeholderEl = document.getElementById('settings-avatar-placeholder');
+            const removeBtn = document.getElementById('remove-avatar-btn');
+            const headerBadge = document.getElementById('current-user-name');
 
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            headerBadge.innerHTML = '';
+
+            if (avatarDataUrl) {
+                imgEl.src = avatarDataUrl;
+                imgEl.style.display = 'block';
+                placeholderEl.style.display = 'none';
+                removeBtn.style.display = 'inline-block';
+
+                const miniImg = document.createElement('img');
+                miniImg.src = avatarDataUrl;
+                miniImg.style.cssText = 'width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color);';
+                headerBadge.appendChild(miniImg);
+            } else {
+                imgEl.src = '';
+                imgEl.style.display = 'none';
+                placeholderEl.style.display = 'flex';
+                removeBtn.style.display = 'none';
+
+                const miniIcon = document.createElement('span');
+                miniIcon.style.cssText = 'width: 28px; height: 28px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border-color); display: inline-flex; align-items: center; justify-content: center; font-size: 14px;';
+                miniIcon.textContent = '✍️';
+                headerBadge.appendChild(miniIcon);
+            }
+
+            const nameSpan = document.createElement('span');
+            nameSpan.style.fontWeight = '600';
+            nameSpan.textContent = getUserPenName(currentUser);
+            headerBadge.appendChild(nameSpan);
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file || !currentUser) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const size = 200;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+                    const users = getUsersDB();
+                    if (!users[currentUser]) users[currentUser] = {};
+                    users[currentUser].avatar = canvas.toDataURL('image/jpeg', 0.85);
+                    localStorage.setItem('writer-users-db', JSON.stringify(users));
+
+                    updateAvatarDisplay(users[currentUser].avatar);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function removeUserAvatar() {
+            if (!currentUser) return;
+            const users = getUsersDB();
+            if (users[currentUser]) {
+                users[currentUser].avatar = null;
+                localStorage.setItem('writer-users-db', JSON.stringify(users));
+            }
+            updateAvatarDisplay(null);
+        }
+
+        function saveProfileSettings() {
+            const msgEl = document.getElementById('settings-profile-msg');
+            const newPenName = document.getElementById('settings-penname').value.trim();
+            const newId = document.getElementById('settings-userid').value.trim().toLowerCase();
+            const newEmail = document.getElementById('settings-email').value.trim().toLowerCase();
+
+            if (!newPenName) {
+                msgEl.style.color = '#e53935';
+                msgEl.textContent = 'Псевдоним не может быть пустым!';
+                return;
+            }
+            if (!/^[a-z0-9_.-]{3,20}$/.test(newId)) {
+                msgEl.style.color = '#e53935';
+                msgEl.textContent = 'ID: 3–20 символов (латиница, цифры, _ или -)';
+                return;
+            }
+            if (!newEmail || !newEmail.includes('@')) {
+                msgEl.style.color = '#e53935';
+                msgEl.textContent = 'Введите корректный Email!';
+                return;
+            }
 
             const users = getUsersDB();
-            if (!users[currentUser]) users[currentUser] = {};
-            users[currentUser].avatar = canvas.toDataURL('image/jpeg', 0.85);
+            if (newId !== currentUser && users[newId]) {
+                msgEl.style.color = '#e53935';
+                msgEl.textContent = 'Этот ID уже занят!';
+                return;
+            }
+
+            const emailOwner = Object.keys(users).find(id => users[id].email?.toLowerCase() === newEmail);
+            if (emailOwner && emailOwner !== currentUser) {
+                msgEl.style.color = '#e53935';
+                msgEl.textContent = 'Эта почта уже привязана к другому аккаунту!';
+                return;
+            }
+
+            const oldId = currentUser;
+            const userRecord = { ...users[oldId], penName: newPenName, email: newEmail };
+
+            if (newId !== oldId) {
+                delete users[oldId];
+                users[newId] = userRecord;
+
+                const oldDataRaw = localStorage.getItem('writer-data-' + oldId);
+                if (oldDataRaw) {
+                    localStorage.setItem('writer-data-' + newId, oldDataRaw);
+                    localStorage.removeItem('writer-data-' + oldId);
+                }
+
+                const spaces = getSharedSpaces();
+                spaces.forEach(sp => {
+                    sp.members = sp.members.map(m => m === oldId ? newId : m);
+                    if (sp.pendingMembers) sp.pendingMembers = sp.pendingMembers.map(m => m === oldId ? newId : m);
+                    sp.messages.forEach(m => { if (m.sender === oldId) m.sender = newId; });
+                });
+                saveSharedSpaces(spaces);
+
+                currentUser = newId;
+                localStorage.setItem('writer-current-user', newId);
+            } else {
+                users[oldId] = userRecord;
+            }
+
             localStorage.setItem('writer-users-db', JSON.stringify(users));
+            updateAvatarDisplay(userRecord.avatar || null);
+            renderSpaces();
 
-            updateAvatarDisplay(users[currentUser].avatar);
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-    event.target.value = '';
-}
-
-function removeUserAvatar() {
-    if (!currentUser) return;
-    const users = getUsersDB();
-    if (users[currentUser]) {
-        users[currentUser].avatar = null;
-        localStorage.setItem('writer-users-db', JSON.stringify(users));
-    }
-    updateAvatarDisplay(null);
-}
-
-function saveProfileSettings() {
-    const msgEl = document.getElementById('settings-profile-msg');
-    const newPenName = document.getElementById('settings-penname').value.trim();
-    const newId = document.getElementById('settings-userid').value.trim().toLowerCase();
-    const newEmail = document.getElementById('settings-email').value.trim().toLowerCase();
-
-    if (!newPenName) {
-        msgEl.style.color = '#e53935';
-        msgEl.textContent = 'Псевдоним не может быть пустым!';
-        return;
-    }
-    if (!/^[a-z0-9_.-]{3,20}$/.test(newId)) {
-        msgEl.style.color = '#e53935';
-        msgEl.textContent = 'ID: 3–20 символов (латиница, цифры, _ или -)';
-        return;
-    }
-    if (!newEmail || !newEmail.includes('@')) {
-        msgEl.style.color = '#e53935';
-        msgEl.textContent = 'Введите корректный Email!';
-        return;
-    }
-
-    const users = getUsersDB();
-    if (newId !== currentUser && users[newId]) {
-        msgEl.style.color = '#e53935';
-        msgEl.textContent = 'Этот ID уже занят!';
-        return;
-    }
-
-    const emailOwner = Object.keys(users).find(id => users[id].email?.toLowerCase() === newEmail);
-    if (emailOwner && emailOwner !== currentUser) {
-        msgEl.style.color = '#e53935';
-        msgEl.textContent = 'Эта почта уже привязана к другому аккаунту!';
-        return;
-    }
-
-    const oldId = currentUser;
-    const userRecord = { ...users[oldId], penName: newPenName, email: newEmail };
-
-    if (newId !== oldId) {
-        delete users[oldId];
-        users[newId] = userRecord;
-
-        const oldDataRaw = localStorage.getItem('writer-data-' + oldId);
-        if (oldDataRaw) {
-            localStorage.setItem('writer-data-' + newId, oldDataRaw);
-            localStorage.removeItem('writer-data-' + oldId);
+            msgEl.style.color = '#2e7d32';
+            msgEl.textContent = '✅ Настройки профиля сохранены!';
         }
 
-        const spaces = getSharedSpaces();
-        spaces.forEach(sp => {
-            sp.members = sp.members.map(m => m === oldId ? newId : m);
-            if (sp.pendingMembers) sp.pendingMembers = sp.pendingMembers.map(m => m === oldId ? newId : m);
-            sp.messages.forEach(m => { if (m.sender === oldId) m.sender = newId; });
-        });
-        saveSharedSpaces(spaces);
-
-        currentUser = newId;
-        localStorage.setItem('writer-current-user', newId);
-    } else {
-        users[oldId] = userRecord;
-    }
-
-    localStorage.setItem('writer-users-db', JSON.stringify(users));
-    updateAvatarDisplay(userRecord.avatar || null);
-    renderSpaces();
-
-    msgEl.style.color = '#2e7d32';
-    msgEl.textContent = '✅ Настройки профиля сохранены!';
+        function deleteUserAccount() {
+            if (!currentUser) return;
+            
+            const confirmText = prompt('⚠️ ВНИМАНИЕ! Все ваши книги, стихи, заметки и настройки будут удалены безвозвратно.\n\nДля подтверждения введите слово УДАЛИТЬ:');
+            if (confirmText?.trim().toUpperCase() !== 'УДАЛИТЬ') {
+if (confirmText !== null) alert('Удаление отменено: слово введено неверно.');
+return;
 }
-document.addEventListener('DOMContentLoaded', () => {
-    const shareBtn = document.getElementById('share-editor-btn') || document.querySelector('#tab-editor .primary-btn');
-    if (shareBtn) {
-        shareBtn.onclick = function(e) {
-            e.preventDefault();
-            openShareModal();
-        };
-    }
+const users = getUsersDB();
+delete users[currentUser];
+localStorage.setItem('writer-users-db', JSON.stringify(users));
+localStorage.removeItem('writer-data-' + currentUser);
+localStorage.removeItem('user-pet-' + currentUser);
+const spaces = getSharedSpaces();
+spaces.forEach(sp => {
+sp.members = sp.members.filter(m => m !== currentUser);
+if (sp.pendingMembers) {
+sp.pendingMembers = sp.pendingMembers.filter(m => m !== currentUser);
+}
 });
-function deleteUserAccount() {
-    if (!currentUser) return;
-    
-    const confirmText = prompt('⚠️ ВНИМАНИЕ! Все ваши книги, стихи, заметки и настройки будут удалены безвозвратно.\n\nДля подтверждения введите слово УДАЛИТЬ:');
-    if (confirmText?.trim().toUpperCase() !== 'УДАЛИТЬ') {
-        if (confirmText !== null) alert('Удаление отменено: слово введено неверно.');
-        return;
-    }
-
-    // 1. Удаляем пользователя из общей базы аккаунтов
-    const users = getUsersDB();
-    delete users[currentUser];
-    localStorage.setItem('writer-users-db', JSON.stringify(users));
-
-    // 2. Удаляем все произведения, заметки и выбранного питомца этого пользователя
-    localStorage.removeItem('writer-data-' + currentUser);
-    localStorage.removeItem('user-pet-' + currentUser);
-
-    // 3. Исключаем пользователя из всех общих и личных пространств
-    const spaces = getSharedSpaces();
-    spaces.forEach(sp => {
-        sp.members = sp.members.filter(m => m !== currentUser);
-        if (sp.pendingMembers) {
-            sp.pendingMembers = sp.pendingMembers.filter(m => m !== currentUser);
-        }
-    });
-    // Удаляем пространства, в которых не осталось ни одного участника
-    const activeSpaces = spaces.filter(sp => sp.members.length > 0);
-    saveSharedSpaces(activeSpaces);
-
-    alert('Ваш профиль и все связанные данные были удалены.');
-    logoutUser();
+const activeSpaces = spaces.filter(sp => sp.members.length > 0);
+saveSharedSpaces(activeSpaces);
+alert('Ваш профиль и все связанные данные были удалены.');
+logoutUser();
 }
-
-        if (currentUser && getUsersDB()[currentUser]) { loginSuccess(currentUser); }
-        else { switchAuthTab('register'); }
         // --- КАТАЛОГ СПУТНИКОВ-ЗВЕРУШЕК ---
+        function renderPetSelector() {
+            const grid = document.getElementById('pet-selector-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
 
-function renderPetSelector() {
-    const grid = document.getElementById('pet-selector-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
+            const currentPetId = localStorage.getItem('user-pet-' + currentUser) || 'cat';
 
-    const currentPetId = localStorage.getItem('user-pet-' + currentUser) || 'cat';
+            petsCatalog.forEach(pet => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                const isSelected = pet.id === currentPetId;
+                
+                card.style.cssText = `
+                    display: flex; flex-direction: column; align-items: center; justify-content: center;
+                    gap: 6px; padding: 10px 6px; border-radius: 8px; cursor: pointer;
+                    background-color: ${isSelected ? 'var(--hover-card-bg)' : 'var(--bg-card)'};
+                    color: var(--text-main);
+                    border: 2px solid ${isSelected ? 'var(--accent)' : 'var(--border-color)'};
+                    box-shadow: ${isSelected ? 'var(--hover-shadow)' : 'none'};
+                `;
 
-    petsCatalog.forEach(pet => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        const isSelected = pet.id === currentPetId;
-        
-        // Используем переменные текущей темы вместо синего #4a90e2
-        card.style.cssText = `
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 6px; padding: 10px 6px; border-radius: 8px; cursor: pointer;
-            background-color: ${isSelected ? 'var(--hover-card-bg)' : 'var(--bg-card)'};
-            color: var(--text-main);
-            border: 2px solid ${isSelected ? 'var(--accent)' : 'var(--border-color)'};
-            box-shadow: ${isSelected ? 'var(--hover-shadow)' : 'none'};
-        `;
+                if (pet.preview) {
+                    const img = document.createElement('img');
+                    img.alt = pet.name;
+                    img.style.cssText = 'width: 48px; height: 48px; object-fit: contain;';
+                    img.onerror = () => {
+                        const fallback = document.createElement('div');
+                        fallback.style.cssText = 'width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 24px;';
+                        fallback.textContent = '🐾';
+                        img.replaceWith(fallback);
+                    };
+                    img.src = pet.preview;
+                    card.appendChild(img);
+                } else {
+                    const noIcon = document.createElement('div');
+                    noIcon.style.cssText = 'width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-muted);';
+                    noIcon.textContent = '🚫';
+                    card.appendChild(noIcon);
+                }
 
-        if (pet.preview) {
-            const img = document.createElement('img');
-            img.alt = pet.name;
-            img.style.cssText = 'width: 48px; height: 48px; object-fit: contain;';
-            img.onerror = () => {
-                const fallback = document.createElement('div');
-                fallback.style.cssText = 'width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 24px;';
-                fallback.textContent = '🐾';
-                img.replaceWith(fallback);
-            };
-            img.src = pet.preview;
-            card.appendChild(img);
-        } else {
-            const noIcon = document.createElement('div');
-            noIcon.style.cssText = 'width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-muted);';
-            noIcon.textContent = '🚫';
-            card.appendChild(noIcon);
-        }
+                const label = document.createElement('span');
+                label.style.cssText = 'font-size: 12px; text-align: center; font-weight: ' + (isSelected ? '600' : '400') + ';';
+                label.textContent = pet.name;
+                card.appendChild(label);
 
-        const label = document.createElement('span');
-        label.style.cssText = 'font-size: 12px; text-align: center; font-weight: ' + (isSelected ? '600' : '400') + ';';
-        label.textContent = pet.name;
-        card.appendChild(label);
-
-        card.onclick = () => {
-            localStorage.setItem('user-pet-' + currentUser, pet.id);
-            applyUserPet(pet.id);
-            renderPetSelector();
-        };
-
-        grid.appendChild(card);
-    });
-}
-
-function applyUserPet(petId) {
-    const pet = petsCatalog.find(p => p.id === petId) || petsCatalog[0];
-    const blockImgs = document.querySelectorAll('.pet-top-peek.pet-companion-img');
-    const editorImgs = document.querySelectorAll('.pet-editor-corner.pet-companion-img');
-
-    // 1. Спутник в блоке «Мои тексты» — ставим в правый нижний угол
-    const libraryBlock = document.querySelector('.col-2') || document.getElementById('library-list')?.closest('.column');
-
-    blockImgs.forEach(img => {
-        if (!pet || pet.id === 'none' || !pet.blockImg) {
-            img.style.display = 'none';
-            return;
-        }
-        if (libraryBlock && img.parentElement !== libraryBlock) {
-            libraryBlock.appendChild(img);
-        }
-        if (libraryBlock) {
-            libraryBlock.style.position = 'relative';
-            libraryBlock.style.overflow = 'hidden';
-        }
-
-        img.onerror = () => { img.style.display = 'none'; };
-        img.src = pet.blockImg;
-
-        // Убрали transform: none !important, чтобы работал :hover в CSS
-        img.style.cssText = `
-            display: block !important;
-            position: absolute !important;
-            top: auto !important;
-            left: auto !important;
-            right: 14px !important;
-            bottom: -10px !important;
-            width: 115px !important;
-            height: auto !important;
-            margin: 0 !important;
-            z-index: 10 !important;
-            pointer-events: auto !important;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-        `;
-    });
-
-    // 2. Спутник внутри окна с текстом (.editor-main-area) поверх букв
-    const textAreaWrapper = document.querySelector('.editor-main-area') || document.querySelector('.editor-container');
-
-    const setEditorImage = (img) => {
-        if (!pet || pet.id === 'none' || (!pet.editorImg && !pet.blockImg)) {
-            img.style.display = 'none';
-            return;
-        }
-        if (textAreaWrapper && img.parentElement !== textAreaWrapper) {
-            textAreaWrapper.appendChild(img);
-        }
-        img.onerror = () => {
-            if (pet.blockImg && !img.src.endsWith(pet.blockImg)) {
-                img.src = pet.blockImg;
-            } else {
-                img.style.display = 'none';
-            }
-        };
-        img.src = pet.editorImg || pet.blockImg;
-        img.style.display = 'block';
-    };
-
-    if (editorImgs.length > 0) {
-        editorImgs.forEach(setEditorImage);
-    } else if (textAreaWrapper && pet && pet.id !== 'none') {
-        const newEditorImg = document.createElement('img');
-        newEditorImg.className = 'pet-editor-corner pet-companion-img pet-interactive';
-        newEditorImg.alt = pet.name;
-        setEditorImage(newEditorImg);
-        textAreaWrapper.appendChild(newEditorImg);
-    }
-}
-
-// === УПРАВЛЕНИЕ КАРТОЧКАМИ ПРЕДПРОСМОТРА ТЕМ ===
-document.addEventListener('DOMContentLoaded', () => {
-    const themeCards = document.querySelectorAll('.theme-preview-card');
-    const oldSelect = document.getElementById('theme-selector');
-    if (!themeCards.length) return;
-
-    function syncThemeUI(themeName) {
-        const current = themeName || 'light';
-        
-        // 1. Ставим атрибут на страницу
-        if (current === 'light') {
-            document.documentElement.removeAttribute('data-theme');
-            document.body.removeAttribute('data-theme');
-        } else {
-            document.documentElement.setAttribute('data-theme', current);
-            document.body.setAttribute('data-theme', current);
-        }
-
-        // 2. Подсвечиваем нужную карточку превью
-        themeCards.forEach(card => {
-            card.classList.toggle('active', card.dataset.setTheme === current);
-        });
-    }
-
-    // При клике на карточку — переключаем скрытый select и запускаем родное сохранение
-    themeCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const selected = card.dataset.setTheme;
-            syncThemeUI(selected);
-
-            if (oldSelect) {
-                oldSelect.value = selected;
-                oldSelect.dispatchEvent(new Event('change'));
-            }
-        });
-    });
-
-    // При загрузке страницы ждём долю секунды, пока ваш основной скрипт загрузит тему в oldSelect
-    setTimeout(() => {
-        const activeTheme = 
-            document.documentElement.getAttribute('data-theme') || 
-            document.body.getAttribute('data-theme') || 
-            (oldSelect && oldSelect.value) || 
-            'light';
-        syncThemeUI(activeTheme);
-    }, 50);
-});
-// === ГАРАНТИРОВАННЫЙ ЗАПУСК СПУТНИКОВ ПРИ ЗАГРУЗКЕ ===
-window.addEventListener('load', () => {
-    const user = currentUser || localStorage.getItem('writer-current-user') || 'guest';
-    const savedPet = localStorage.getItem('user-pet-' + user) || 'cat';
-    if (typeof renderPetSelector === 'function') renderPetSelector();
-    if (typeof applyUserPet === 'function') applyUserPet(savedPet);
-});
-
-</script>
-<script>
-(function() {
-    const fallbackPets = [
-        { id: 'none', name: 'Без спутника', preview: '', blockImg: '', editorImg: '' },
-        { id: 'cat', name: 'Кот учёный', preview: 'cat-block.png', blockImg: 'cat-block.png', editorImg: 'cat-editor.gif' },
-        { id: 'dog', name: 'Верный Полкан', preview: 'dog-block.png', blockImg: 'dog-block.png', editorImg: 'dog-editor.gif' },
-        { id: 'fox', name: 'Хитрый лисёнок', preview: 'fox-block.png', blockImg: 'fox-block.png', editorImg: 'fox-editor.gif' },
-        { id: 'owl', name: 'Сова-муза', preview: 'owl-block.png', blockImg: 'owl-block.png', editorImg: 'owl-editor.gif' },
-        { id: 'hare', name: 'Косой-удалой', preview: 'hare-block.png', blockImg: 'hare-block.png', editorImg: 'hare-editor.gif' },
-        { id: 'hedgehog', name: 'Ёжик в тумане', preview: 'hedgehog-block.png', blockImg: 'hedgehog-block.png', editorImg: 'hedgehog-editor.gif' },
-        { id: 'toad', name: 'Жабик', preview: 'toad-block.png', blockImg: 'toad-block.png', editorImg: 'toad-editor.gif' },
-        { id: 'chick', name: 'Жёлтый одуванчик', preview: 'chick-block.png', blockImg: 'chick-block.png', editorImg: 'chick-editor.gif' }
-    ];
-
-    function initPetsSafe() {
-        const grid = document.getElementById('pet-selector-grid');
-        if (!grid) return;
-
-        const user = localStorage.getItem('writer-current-user') || 'guest';
-        const currentPetId = localStorage.getItem('user-pet-' + user) || 'cat';
-        const list = (typeof petsCatalog !== 'undefined') ? petsCatalog : fallbackPets;
-
-        grid.innerHTML = '';
-        list.forEach(pet => {
-            const card = document.createElement('button');
-            card.type = 'button';
-            const isSelected = pet.id === currentPetId;
-
-            card.style.cssText = `
-                display: flex; flex-direction: column; align-items: center; justify-content: center;
-                gap: 6px; padding: 10px 6px; border-radius: 8px; cursor: pointer;
-                background-color: ${isSelected ? 'var(--hover-card-bg)' : 'var(--bg-card)'};
-                color: var(--text-main);
-                border: 2px solid ${isSelected ? 'var(--accent)' : 'var(--border-color)'};
-                box-shadow: ${isSelected ? 'var(--hover-shadow)' : 'none'};
-            `;
-
-            if (pet.preview) {
-                const img = document.createElement('img');
-                img.alt = pet.name;
-                img.style.cssText = 'width: 48px; height: 48px; object-fit: contain;';
-                img.onerror = () => {
-                    const fb = document.createElement('div');
-                    fb.style.cssText = 'width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 24px;';
-                    fb.textContent = '🐾';
-                    img.replaceWith(fb);
+                card.onclick = () => {
+                    localStorage.setItem('user-pet-' + currentUser, pet.id);
+                    applyUserPet(pet.id);
+                    renderPetSelector();
                 };
-                img.src = pet.preview;
-                card.appendChild(img);
-            } else {
-                const noIcon = document.createElement('div');
-                noIcon.style.cssText = 'width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-muted);';
-                noIcon.textContent = '🚫';
-                card.appendChild(noIcon);
-            }
 
-            const label = document.createElement('span');
-            label.style.cssText = 'font-size: 12px; text-align: center; font-weight: ' + (isSelected ? '600' : '400') + ';';
-            label.textContent = pet.name;
-            card.appendChild(label);
+                grid.appendChild(card);
+            });
+        }
 
-            card.onclick = () => {
-                localStorage.setItem('user-pet-' + user, pet.id);
-                if (typeof applyUserPet === 'function') applyUserPet(pet.id);
-                initPetsSafe();
+        function applyUserPet(petId) {
+            const pet = petsCatalog.find(p => p.id === petId) || petsCatalog[0];
+            const blockImgs = document.querySelectorAll('.pet-top-peek.pet-companion-img');
+            const editorImgs = document.querySelectorAll('.pet-editor-corner.pet-companion-img');
+
+            const libraryBlock = document.querySelector('.col-2') || document.getElementById('library-list')?.closest('.column');
+
+            blockImgs.forEach(img => {
+                if (!pet || pet.id === 'none' || !pet.blockImg) {
+                    img.style.display = 'none';
+                    return;
+                }
+                if (libraryBlock && img.parentElement !== libraryBlock) {
+                    libraryBlock.appendChild(img);
+                }
+                if (libraryBlock) {
+                    libraryBlock.style.position = 'relative';
+                    libraryBlock.style.overflow = 'hidden';
+                }
+
+                img.onerror = () => { img.style.display = 'none'; };
+                img.src = pet.blockImg;
+
+                img.style.cssText = `
+                    display: block !important;
+                    position: absolute !important;
+                    top: auto !important;
+                    left: auto !important;
+                    right: 14px !important;
+                    bottom: -10px !important;
+                    width: 115px !important;
+                    height: auto !important;
+                    margin: 0 !important;
+                    z-index: 10 !important;
+                    pointer-events: auto !important;
+                    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+                `;
+            });
+
+            const textAreaWrapper = document.querySelector('.editor-main-area') || document.querySelector('.editor-container');
+
+            const setEditorImage = (img) => {
+                if (!pet || pet.id === 'none' || (!pet.editorImg && !pet.blockImg)) {
+                    img.style.display = 'none';
+                    return;
+                }
+                if (textAreaWrapper && img.parentElement !== textAreaWrapper) {
+                    textAreaWrapper.appendChild(img);
+                }
+                img.onerror = () => {
+                    if (pet.blockImg && !img.src.endsWith(pet.blockImg)) {
+                        img.src = pet.blockImg;
+                    } else {
+                        img.style.display = 'none';
+                    }
+                };
+                img.src = pet.editorImg || pet.blockImg;
+                img.style.display = 'block';
             };
 
-            grid.appendChild(card);
+            if (editorImgs.length > 0) {
+                editorImgs.forEach(setEditorImage);
+            } else if (textAreaWrapper && pet && pet.id !== 'none') {
+                const newEditorImg = document.createElement('img');
+                newEditorImg.className = 'pet-editor-corner pet-companion-img pet-interactive';
+                newEditorImg.alt = pet.name;
+                setEditorImage(newEditorImg);
+                textAreaWrapper.appendChild(newEditorImg);
+            }
+        }
+
+        // === УПРАВЛЕНИЕ КАРТОЧКАМИ ПРЕДПРОСМОТРА ТЕМ ===
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeCards = document.querySelectorAll('.theme-preview-card');
+            const oldSelect = document.getElementById('theme-selector');
+            if (!themeCards.length) return;
+
+            function syncThemeUI(themeName) {
+                const current = themeName || 'light';
+                if (current === 'light') {
+                    document.documentElement.removeAttribute('data-theme');
+                    document.body.removeAttribute('data-theme');
+                } else {
+                    document.documentElement.setAttribute('data-theme', current);
+                    document.body.setAttribute('data-theme', current);
+                }
+
+                themeCards.forEach(card => {
+                    card.classList.toggle('active', card.dataset.setTheme === current);
+                });
+            }
+
+            themeCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const selected = card.dataset.setTheme;
+                    syncThemeUI(selected);
+
+                    if (oldSelect) {
+                        oldSelect.value = selected;
+                        oldSelect.dispatchEvent(new Event('change'));
+                    }
+                });
+            });
+
+            setTimeout(() => {
+                const activeTheme = 
+                    document.documentElement.getAttribute('data-theme') || 
+                    document.body.getAttribute('data-theme') || 
+                    (oldSelect && oldSelect.value) || 
+                    'light';
+                syncThemeUI(activeTheme);
+            }, 50);
         });
 
-        if (typeof applyUserPet === 'function') applyUserPet(currentPetId);
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initPetsSafe);
-    } else {
-        initPetsSafe();
-    }
-})();
-// Проверка активной сессии при загрузке или обновлении страницы
-async function checkSession() {
-    if (!supabaseClient) return;
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (session && session.user) {
-        const meta = session.user.user_metadata || {};
-        const userId = meta.userId || session.user.email.split('@')[0];
-        const penName = meta.penName || userId;
-
-        const users = getUsersDB();
-        if (!users[userId]) {
-            users[userId] = { penName, email: session.user.email };
-            localStorage.setItem('writer-users-db', JSON.stringify(users));
+        // === ЗАПУСК ПРИ ЗАГРУЗКЕ ===
+        if (currentUser && getUsersDB()[currentUser]) {
+            loginSuccess(currentUser);
+        } else {
+            switchAuthTab('register');
         }
-        loginSuccess(userId);
-    }
-}
 
-async function logoutUser() {
-    if (supabaseClient) {
-        await supabaseClient.auth.signOut();
-    }
-    localStorage.removeItem('writer-current-user');
-    location.reload();
-}
+        window.addEventListener('load', () => {
+            const user = currentUser || localStorage.getItem('writer-current-user') || 'guest';
+            const savedPet = localStorage.getItem('user-pet-' + user) || 'cat';
+            if (typeof renderPetSelector === 'function') renderPetSelector();
+            if (typeof applyUserPet === 'function') applyUserPet(savedPet);
+        });
 
-checkSession();
+        async function checkSession() {
+            if (!supabaseClient) return;
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session && session.user) {
+                const meta = session.user.user_metadata || {};
+                const userId = meta.userId || session.user.email.split('@')[0];
+                const penName = meta.penName || userId;
 
-</script>
+                const users = getUsersDB();
+                if (!users[userId]) {
+                    users[userId] = { penName, email: session.user.email };
+                    localStorage.setItem('writer-users-db', JSON.stringify(users));
+                }
+                loginSuccess(userId);
+            }
+        }
+
+        async function logoutUser() {
+            if (supabaseClient) {
+                await supabaseClient.auth.signOut();
+            }
+            localStorage.removeItem('writer-current-user');
+            location.reload();
+        }
+
+        checkSession();
+    </script>
 
 </body>
 </html>
