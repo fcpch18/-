@@ -1755,8 +1755,18 @@ button,
 .pet-editor-corner.pet-companion-img:hover {
     transform: scale(1.07) rotate(-2deg) !important;
 }
+/* === ЗАЩИТА ТЕКСТА ОТ ПЕРЕКРЫТИЯ СПУТНИКОМ В РЕДАКТОРЕ === */
 .book-textarea {
-    border-bottom: 180px solid transparent !important; /* Создаёт пустую прозрачную зону снизу внутри поля */
-    background-clip: padding-box !important;           /* Чтобы фон не залезал на эту пустую зону, или убери эту строку, если хочешь, чтобы фон продолжался */
-    padding-right: 115px !important;                   /* Чтобы текст справа не заезжал под спутника */
+    /* 1. Не даём строчкам заезжать под цыплёнка справа */
+    padding-right: 125px !important;
+    
+    /* 2. Создаём 160px свободного пространства СНИЗУ внутри области прокрутки, 
+       чтобы последнюю строчку можно было поднять выше цыплёнка */
+    border-bottom: 160px solid transparent !important;
+    scroll-padding-bottom: 160px !important;
+}
+
+/* Чтобы сквозь цыплёнка можно было кликать и выделять текст мышкой */
+.pet-editor-corner.pet-companion-img {
+    pointer-events: none !important;
 }
