@@ -1756,6 +1756,6 @@ button,
     transform: scale(1.07) rotate(-2deg) !important;
 }
 .book-textarea {
-    padding-bottom: 180px !important; /* Создаёт свободное место внизу при прокрутке, чтобы спутник не закрывал текст */
-    scroll-padding-bottom: 180px;     /* Чтобы курсор при вводе с клавиатуры тоже не уходил под спутника */
+    padding-bottom: 240px !important; /* Создаёт свободное место внизу при прокрутке, чтобы спутник не закрывал текст */
+    scroll-padding-bottom: 240px;     /* Чтобы курсор при вводе с клавиатуры тоже не уходил под спутника */
 }
