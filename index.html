@@ -42,8 +42,7 @@
                     <h2>📚 Мои тексты</h2>
                     <button class="small-btn" onclick="createWork()" title="Добавить книгу или стих">+</button>
                 </div>
-                <input type="text" id="library-search" class="search-input" placeholder="Поиск по названию..." oninput="renderLibrary()">
-                <div class="filter-bar">
+<input type="text" id="library-search" class="search-input" placeholder="Поиск по названию..." autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" oninput="renderLibrary()">
                     <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
                     <button class="filter-btn" onclick="setFilter('book', this)">Книги</button>
                     <button class="filter-btn" onclick="setFilter('poem', this)">Стихи</button>
@@ -687,6 +686,9 @@
 
             selectedWorkId = appData.works[0]?.id || null;
             renderNotifications();
+            const searchInput = document.getElementById('library-search');
+if (searchInput) searchInput.value = '';
+
             renderLibrary();
             if (selectedWorkId) selectWork(selectedWorkId);
             renderSpaces();
