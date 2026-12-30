@@ -1004,11 +1004,12 @@ function loginSuccess(userId) {
             document.getElementById('new-work-title').focus();
         }
         function closeCreateWorkModal() { document.getElementById('create-work-modal').classList.add('hidden'); }
-        function selectNewWorkType(type) {
-            newWorkType = type;
-            document.getElementById('type-btn-book').classList.toggle('active', type === 'book');
-            document.getElementById('type-btn-poem').classList.toggle('active', type === 'poem');
-        }
+function selectNewWorkType(type) {
+    newWorkType = type;
+    document.getElementById('type-btn-book')?.classList.toggle('active', type === 'book');
+    document.getElementById('type-btn-poem')?.classList.toggle('active', type === 'poem');
+}
+
         function confirmCreateWork() {
             const title = document.getElementById('new-work-title').value.trim();
             if (!title) { document.getElementById('create-work-error').textContent = 'Введите название!'; return; }
@@ -1379,7 +1380,11 @@ function loginSuccess(userId) {
         }
 
         function createSpace(type) {
-            creatingSpaceType = type; invitedAuthorsIds = new Array();
+const modalTitle = document.getElementById('create-modal-title');
+if (modalTitle) {
+    modalTitle.textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
+}
+
             document.getElementById('create-modal-title').textContent = type === 'group' ? 'Новое общее пространство' : 'Новый личный диалог';
             document.getElementById('new-space-name').value = '';
             document.getElementById('search-author-id-input').value = '';
